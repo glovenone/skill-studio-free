@@ -104,8 +104,14 @@ Love the Lite output? Upgrade to **Pro** (one-time payment, lifetime commercial 
 
 <!-- CHECKOUT_LINKS_START -->
 - **Interactive Live Storefront & Playable Demos**: [https://glovenone.github.io/skill-studio/](https://glovenone.github.io/skill-studio/)
-- **International Checkout (Creem / Gumroad)**: [https://glovenone.github.io/skill-studio/#pricing](https://glovenone.github.io/skill-studio/#pricing)
-- **China Instant Checkout (面包多 — 微信/支付宝)**: [https://glovenone.github.io/skill-studio/?lang=zh#pricing](https://glovenone.github.io/skill-studio/?lang=zh#pricing)
+- **Card / PayPal Instant Checkout (Gumroad)**:
+  - 2-in-1 Founder Visual Ops Bundle ($16, Save 27%): [https://glovenone.gumroad.com/l/founder-visual-ops-bundle](https://glovenone.gumroad.com/l/founder-visual-ops-bundle)
+  - Folio Pitch Deck Pro ($12): [https://glovenone.gumroad.com/l/folio-pitch-deck-pro](https://glovenone.gumroad.com/l/folio-pitch-deck-pro)
+  - Chronicle Release Hub Pro ($9.90): [https://glovenone.gumroad.com/l/chronicle-release-hub-pro](https://glovenone.gumroad.com/l/chronicle-release-hub-pro)
+- **USDT / Crypto Checkout (NOWPayments)**:
+  - 2-in-1 Bundle ($16): [https://nowpayments.io/payment/?iid=4804772261](https://nowpayments.io/payment/?iid=4804772261)
+  - Folio Pitch Deck Pro ($12): [https://nowpayments.io/payment/?iid=4714676578](https://nowpayments.io/payment/?iid=4714676578)
+  - Chronicle Release Hub Pro ($9.90): [https://nowpayments.io/payment/?iid=5273510543](https://nowpayments.io/payment/?iid=5273510543)
 <!-- CHECKOUT_LINKS_END -->
 
 ---

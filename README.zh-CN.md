@@ -70,6 +70,12 @@ cp -r folio-pitch-deck-lite chronicle-release-hub-lite ~/.agents/skills/
 
 <!-- CHECKOUT_LINKS_START -->
 - **在线交互试玩官网**：[https://glovenone.github.io/skill-studio/?lang=zh](https://glovenone.github.io/skill-studio/?lang=zh)
-- **国内即买即下（面包多 · 微信/支付宝）**：[https://glovenone.github.io/skill-studio/?lang=zh#pricing](https://glovenone.github.io/skill-studio/?lang=zh#pricing)
-- **海外购买（Creem / Gumroad）**：[https://glovenone.github.io/skill-studio/#pricing](https://glovenone.github.io/skill-studio/#pricing)
+- **银行卡 / PayPal 即买即下（Gumroad）**：
+  - 2 合 1 组合包（$16，立省 27%）：[https://glovenone.gumroad.com/l/founder-visual-ops-bundle](https://glovenone.gumroad.com/l/founder-visual-ops-bundle)
+  - Folio Pitch Deck Pro（$12）：[https://glovenone.gumroad.com/l/folio-pitch-deck-pro](https://glovenone.gumroad.com/l/folio-pitch-deck-pro)
+  - Chronicle Release Hub Pro（$9.90）：[https://glovenone.gumroad.com/l/chronicle-release-hub-pro](https://glovenone.gumroad.com/l/chronicle-release-hub-pro)
+- **USDT / 加密货币支付（NOWPayments）**：
+  - 2 合 1 组合包（$16）：[https://nowpayments.io/payment/?iid=4804772261](https://nowpayments.io/payment/?iid=4804772261)
+  - Folio Pitch Deck Pro（$12）：[https://nowpayments.io/payment/?iid=4714676578](https://nowpayments.io/payment/?iid=4714676578)
+  - Chronicle Release Hub Pro（$9.90）：[https://nowpayments.io/payment/?iid=5273510543](https://nowpayments.io/payment/?iid=5273510543)
 <!-- CHECKOUT_LINKS_END -->
