@@ -7,7 +7,21 @@
 > **Stop shipping generic purple-gradient AI slides and raw Markdown changelogs.**
 > Drop-in `SKILL.md` packs that turn Claude Code, Cursor, OpenAI Codex, and Antigravity into a Swiss editorial design studio — with **$0 external API cost**, pure HTML/CSS + bespoke inline SVG charts, zero emoji slop, and automated Node.js quality gates.
 
-[中文文档 (Chinese README)](./README.zh-CN.md) · [Interactive Live Demo](#live-demo--pro-upgrade) · [Pro Bundle (Save 27%)](#lite-vs-pro-comparison)
+[中文文档 (Chinese README)](./README.zh-CN.md) · [Interactive Live Demo](https://glovenone.github.io/skill-studio/) · [Pro Bundle (Save 27%)](#lite-vs-pro-comparison)
+
+![Skill Studio — Editorial Agent Skills Preview](./assets/founder-visual-ops-bundle-cover.png)
+
+---
+
+## Visual Previews (Pure HTML + Inline SVG, $0 API Cost)
+
+### 1. `folio-pitch-deck-lite` — Ivory Monograph (16:9 Investor Deck)
+
+![Folio Pitch Deck Lite — Ivory Monograph Series A Slide](./assets/folio-pitch-deck-preview.png)
+
+### 2. `chronicle-release-hub-lite` — Obsidian Telemetry (Interactive Engineering Changelog)
+
+![Chronicle Release Hub Lite — Obsidian Telemetry Changelog](./assets/chronicle-release-hub-preview.png)
 
 ---
 
@@ -88,9 +102,11 @@ Love the Lite output? Upgrade to **Pro** (one-time payment, lifetime commercial 
 
 ## Live Demo & Pro Upgrade
 
-- **Interactive Live Storefront & Playable Demos**: `https://glovenone.github.io/skill-studio/`
-- **International Checkout (Creem / Gumroad)**: `https://glovenone.github.io/skill-studio/#pricing`
-- **China Instant Checkout (面包多 — 微信/支付宝)**: `https://glovenone.github.io/skill-studio/?lang=zh#pricing`
+<!-- CHECKOUT_LINKS_START -->
+- **Interactive Live Storefront & Playable Demos**: [https://glovenone.github.io/skill-studio/](https://glovenone.github.io/skill-studio/)
+- **International Checkout (Creem / Gumroad)**: [https://glovenone.github.io/skill-studio/#pricing](https://glovenone.github.io/skill-studio/#pricing)
+- **China Instant Checkout (面包多 — 微信/支付宝)**: [https://glovenone.github.io/skill-studio/?lang=zh#pricing](https://glovenone.github.io/skill-studio/?lang=zh#pricing)
+<!-- CHECKOUT_LINKS_END -->
 
 ---
 

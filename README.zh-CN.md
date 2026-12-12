@@ -3,7 +3,21 @@
 > **告别千篇一律的紫渐变 AI PPT 与简陋 Markdown 更新日志。**
 > 专为 **Claude Code / Cursor / OpenAI Codex / Antigravity** 打造的 `SKILL.md` 规范技能包——纯 HTML/CSS + 内联 SVG 图表，**$0 外部 API 费用**，内置零依赖 Node.js 自动化质检脚本。
 
-[English README](./README.md)
+[English README](./README.md) · [在线交互试玩](https://glovenone.github.io/skill-studio/?lang=zh) · [升级 Pro 组合包（省 27%）](#免费精简版-vs-完整-pro-版对比)
+
+![Skill Studio 出版级 AI 技能包效果总览](./assets/founder-visual-ops-bundle-cover.png)
+
+---
+
+## 实拍效果预览（纯 HTML + 内联 SVG，零外部 API 费用）
+
+### 1. `folio-pitch-deck-lite` — 象牙专刊（16:9 融资 BP）
+
+![Folio Pitch Deck Lite 象牙专刊融资 BP 预览](./assets/folio-pitch-deck-preview.png)
+
+### 2. `chronicle-release-hub-lite` — 黑曜遥测（交互式工程更新日志）
+
+![Chronicle Release Hub Lite 黑曜遥测更新日志预览](./assets/chronicle-release-hub-preview.png)
 
 ---
 
@@ -54,6 +68,8 @@ cp -r folio-pitch-deck-lite chronicle-release-hub-lite ~/.agents/skills/
 
 ## 在线交互试玩 & 获取 Pro 完整版
 
-- **在线交互试玩官网**：`https://glovenone.github.io/skill-studio/`
-- **国内即买即下（面包多 · 微信/支付宝）**：`https://glovenone.github.io/skill-studio/?lang=zh#pricing`
-- **海外购买（Creem / Gumroad）**：`https://glovenone.github.io/skill-studio/#pricing`
+<!-- CHECKOUT_LINKS_START -->
+- **在线交互试玩官网**：[https://glovenone.github.io/skill-studio/?lang=zh](https://glovenone.github.io/skill-studio/?lang=zh)
+- **国内即买即下（面包多 · 微信/支付宝）**：[https://glovenone.github.io/skill-studio/?lang=zh#pricing](https://glovenone.github.io/skill-studio/?lang=zh#pricing)
+- **海外购买（Creem / Gumroad）**：[https://glovenone.github.io/skill-studio/#pricing](https://glovenone.github.io/skill-studio/#pricing)
+<!-- CHECKOUT_LINKS_END -->
