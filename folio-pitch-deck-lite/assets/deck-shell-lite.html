@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="ivory-monograph">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Northstar Robotics — Seed Pitch Monograph (Folio Lite Sample)</title>
+  <style>
+    :root, [data-theme="ivory-monograph"] {
+      --bg-stage: #E6E1D6; --bg-canvas: #F6F3EC; --bg-surface: #FDFBF7; --bg-subtle: #EFECE3;
+      --ink-primary: #141518; --ink-secondary: #535863; --ink-muted: #7C808A;
+      --rule: rgba(20, 21, 24, 0.13); --rule-strong: rgba(20, 21, 24, 0.28);
+      --accent-primary: #125B47; --accent-primary-soft: rgba(18, 91, 71, 0.10);
+      --accent-secondary: #B67422;
+      --font-serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, Menlo, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; background: var(--bg-stage); color: var(--ink-primary); font-family: var(--font-sans); overflow: hidden; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .deck-viewport { width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; }
+    .slide-stage { position: relative; width: 1440px; height: 810px; transform-origin: center center; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.16); }
+    .slide { position: absolute; inset: 0; width: 1440px; height: 810px; background: var(--bg-canvas); padding: 40px 58px 34px; display: none; flex-direction: column; overflow: hidden; }
+    .slide.active { display: flex; }
+    .folio-bar { display: flex; justify-content: space-between; border-bottom: 1px solid var(--rule); padding-bottom: 10px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted); }
+    .slide-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin: 20px 0 22px; }
+    .slide-title { font-family: var(--font-serif); font-size: 36px; font-weight: 500; line-height: 1.12; letter-spacing: -0.025em; }
+    .slide-title em { font-style: italic; color: var(--accent-primary); }
+    .kicker { font-family: var(--font-mono); font-size: 11px; color: var(--accent-primary); background: var(--accent-primary-soft); border: 1px solid rgba(18, 91, 71, 0.24); padding: 6px 12px; border-radius: 3px; white-space: nowrap; }
+    .grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 22px; flex: 1; min-height: 0; }
+    .panel { background: var(--bg-surface); border: 1px solid var(--rule); border-radius: 4px; padding: 22px 24px; display: flex; flex-direction: column; }
+    .panel-top { border-top: 2.5px solid var(--accent-primary); }
+    .eyebrow { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 10px; }
+    .ledger-row { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+    .ledger-row:last-child { border-bottom: none; }
+    .ledger-val { font-family: var(--font-serif); font-size: 30px; font-variant-numeric: tabular-nums; }
+    .slide-footer { margin-top: 16px; padding-top: 8px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-muted); }
+    .deck-hud { position: fixed; bottom: 18px; right: 22px; display: flex; gap: 6px; padding: 6px 8px; background: var(--bg-surface); border: 1px solid var(--rule-strong); border-radius: 6px; }
+    .hud-btn { border: none; background: transparent; padding: 6px 10px; font-family: var(--font-mono); font-size: 11px; color: var(--ink-secondary); cursor: pointer; }
+    .hud-btn:hover { background: var(--bg-subtle); color: var(--ink-primary); }
+    .notes-drawer { position: fixed; left: 24px; bottom: 18px; max-width: 520px; background: var(--bg-surface); border: 1px solid var(--rule-strong); border-left: 3px solid var(--accent-primary); padding: 14px 18px; border-radius: 5px; display: none; }
+    .notes-drawer.open { display: block; }
+    @media print {
+      @page { size: 1440px 810px; margin: 0; }
+      html, body { width: 1440px; height: auto; overflow: visible; }
+      .deck-hud, .notes-drawer { display: none !important; }
+      .slide-stage { transform: none !important; height: auto; box-shadow: none; }
+      .slide { position: relative; display: flex !important; page-break-after: always; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-viewport">
+    <main class="slide-stage" id="stage">
+      <section class="slide active" data-notes="Open with the core thesis: warehouse picking fleets waste 38% of battery and aisle time on static routing. Northstar delivers adaptive local fleet coordination.">
+        <header class="folio-bar"><span><strong>NORTHSTAR ROBOTICS</strong> · SEED INVESTMENT MEMORANDUM</span><span class="tabular">01 / 04</span></header>
+        <div class="grid-12" style="margin-top:26px;">
+          <div style="grid-column:span 8; padding-right:42px; border-right:1px solid var(--rule-strong); display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <span class="kicker">AUTONOMOUS WAREHOUSE FLEET ORCHESTRATION</span>
+              <h1 style="font-family:var(--font-serif); font-size:62px; font-weight:500; line-height:1.05; letter-spacing:-0.03em; margin-top:22px;">Zero-collision fleet routing for <em style="font-style:italic; color:var(--accent-primary);">high-density warehouses.</em></h1>
+              <p style="font-size:18px; color:var(--ink-secondary); margin-top:20px; max-width:620px; line-height:1.5;">Northstar coordinates mixed-vendor AMR fleets in real time on local edge hardware, lifting pick throughput by 34% without replacing existing robots.</p>
+            </div>
+            <div style="display:flex; justify-content:space-between; border-top:1px solid var(--rule); padding-top:18px;">
+              <div><div class="eyebrow" style="margin-bottom:2px;">FOUNDERS</div><div style="font-size:15px; font-weight:600;">Hannah Lin, CEO &amp; David Park, CTO</div></div>
+              <div style="text-align:right;"><div class="eyebrow" style="margin-bottom:2px;">ROUND</div><div style="font-family:var(--font-mono); font-size:13px;">SEED · $4.5M · Q4 2026</div></div>
+            </div>
+          </div>
+          <div style="grid-column:span 4; display:flex; flex-direction:column; justify-content:flex-end;">
+            <div class="panel panel-top">
+              <div class="eyebrow">HEADLINE METRICS</div>
+              <div class="ledger-row"><span>Annual Recurring Revenue</span><strong class="ledger-val" style="color:var(--accent-primary);">$1.24M</strong></div>
+              <div class="ledger-row"><span>YoY ARR Growth</span><strong class="ledger-val">3.2x</strong></div>
+              <div class="ledger-row"><span>Gross Margin</span><strong class="ledger-val">82.0%</strong></div>
+              <div class="ledger-row"><span>Live Warehouses</span><strong class="ledger-val">14</strong></div>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-footer"><span>Northstar Robotics · Generated with Folio Pitch Deck Lite</span><span>Arrow Keys · Press N for Notes</span></footer>
+      </section>
+
+      <section class="slide" data-notes="Highlight that static warehouse scheduling loses 38% capacity during peak shifts; Northstar deploys over existing ROS2 fleets in 9 days.">
+        <header class="folio-bar"><span><strong>NORTHSTAR ROBOTICS</strong> · 01 MARKET TENSION</span><span class="tabular">02 / 04</span></header>
+        <div class="slide-header">
+          <h2 class="slide-title">Static aisle scheduling wastes <em>38% of paid robot fleet capacity</em> during peak shifts.</h2>
+          <span class="kicker">THE MULTI-VENDOR BOTTLENECK</span>
+        </div>
+        <div class="grid-12">
+          <div class="panel panel-top" style="grid-column:span 7;">
+            <div class="eyebrow">THROUGHPUT COMPARISON (PICKS / ROBOT-HOUR)</div>
+            <svg viewBox="0 0 640 310" width="100%" role="img" aria-label="Throughput comparison bar chart">
+              <line x1="60" y1="260" x2="600" y2="260" stroke="rgba(20,21,24,0.28)"/>
+              <rect x="110" y="150" width="110" height="110" rx="3" fill="rgba(20,21,24,0.18)"/>
+              <text x="165" y="138" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#535863">42 picks/hr</text>
+              <text x="165" y="284" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#7C808A">Legacy WMS</text>
+              <rect x="275" y="118" width="110" height="142" rx="3" fill="rgba(182,116,34,0.45)"/>
+              <text x="330" y="106" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#535863">51 picks/hr</text>
+              <text x="330" y="284" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#7C808A">Vendor Silo</text>
+              <rect x="440" y="54" width="110" height="206" rx="3" fill="#125B47"/>
+              <text x="495" y="42" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600" fill="#125B47">68 picks/hr</text>
+              <text x="495" y="284" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141518">Northstar OS</text>
+            </svg>
+          </div>
+          <div class="panel" style="grid-column:span 5; justify-content:space-between;">
+            <div>
+              <div class="eyebrow">WHY OPERATORS SWITCH IN UNDER 10 DAYS</div>
+              <div class="ledger-row"><span>Fleet Hardware Swap</span><strong class="ledger-val">$0</strong></div>
+              <div class="ledger-row"><span>Aisle Deadlock Drop</span><strong class="ledger-val" style="color:var(--accent-primary);">-81%</strong></div>
+              <div class="ledger-row"><span>Median Deployment</span><strong class="ledger-val">9 days</strong></div>
+            </div>
+            <div style="padding:14px; background:var(--bg-subtle); border-left:2.5px solid var(--accent-primary); font-family:var(--font-serif); font-style:italic; font-size:15px;">“We avoided buying 24 extra AMRs for Q4 peak simply by turning on Northstar routing.”</div>
+          </div>
+        </div>
+        <footer class="slide-footer"><span>Benchmark across 14 live 3PL facilities</span><span>Northstar Robotics · Confidential</span></footer>
+      </section>
+
+      <section class="slide" data-notes="Walk through 4 consecutive quarters of accelerating contracted ARR reaching $1.24M with zero customer churn.">
+        <header class="folio-bar"><span><strong>NORTHSTAR ROBOTICS</strong> · 02 TRACTION</span><span class="tabular">03 / 04</span></header>
+        <div class="slide-header">
+          <h2 class="slide-title">Contracted ARR grew <em>3.2x in four quarters</em> to $1.24M with zero churn.</h2>
+          <span class="kicker tabular">Q4 2026 · $1.24M ARR</span>
+        </div>
+        <div class="grid-12">
+          <div class="panel panel-top" style="grid-column:span 8;">
+            <div class="eyebrow">QUARTERLY CONTRACTED ARR ($ THOUSANDS)</div>
+            <svg viewBox="0 0 740 330" width="100%" role="img" aria-label="Quarterly ARR growth chart">
+              <line x1="62" y1="275" x2="700" y2="275" stroke="rgba(20,21,24,0.28)"/>
+              <line x1="62" y1="65" x2="700" y2="65" stroke="rgba(20,21,24,0.10)" stroke-dasharray="3 3"/>
+              <line x1="62" y1="135" x2="700" y2="135" stroke="rgba(20,21,24,0.10)" stroke-dasharray="3 3"/>
+              <line x1="62" y1="205" x2="700" y2="205" stroke="rgba(20,21,24,0.10)" stroke-dasharray="3 3"/>
+              <rect x="108" y="218" width="94" height="57" rx="3" fill="#125B47" opacity="0.32"/>
+              <rect x="254" y="182" width="94" height="93" rx="3" fill="#125B47" opacity="0.52"/>
+              <rect x="400" y="130" width="94" height="145" rx="3" fill="#125B47" opacity="0.75"/>
+              <rect x="546" y="68" width="94" height="207" rx="3" fill="#125B47"/>
+              <text x="155" y="208" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#535863">$385K</text>
+              <text x="301" y="172" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#535863">$610K</text>
+              <text x="447" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#535863">$920K</text>
+              <text x="593" y="56" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="#125B47">$1,240K</text>
+              <text x="155" y="298" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#7C808A">Q1 '26</text>
+              <text x="301" y="298" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#7C808A">Q2 '26</text>
+              <text x="447" y="298" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#7C808A">Q3 '26</text>
+              <text x="593" y="298" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#141518">Q4 '26</text>
+            </svg>
+          </div>
+          <div class="panel" style="grid-column:span 4;">
+            <div class="eyebrow">UNIT ECONOMICS</div>
+            <div class="ledger-row"><span>Average Site ACV</span><strong class="ledger-val">$88K</strong></div>
+            <div class="ledger-row"><span>Gross Margin</span><strong class="ledger-val" style="color:var(--accent-primary);">82.0%</strong></div>
+            <div class="ledger-row"><span>Logo Churn</span><strong class="ledger-val">0%</strong></div>
+            <div class="ledger-row"><span>Pipeline Q1 '27</span><strong class="ledger-val">$2.1M</strong></div>
+          </div>
+        </div>
+        <footer class="slide-footer"><span>Unaudited management accounts through Dec 2026</span><span>Northstar Robotics · Confidential</span></footer>
+      </section>
+
+      <section class="slide" data-notes="Close with exact capital allocation and 18-month Series A readiness target of $4.2M ARR across 45 sites.">
+        <header class="folio-bar"><span><strong>NORTHSTAR ROBOTICS</strong> · 03 SEED FINANCING ASK</span><span class="tabular">04 / 04</span></header>
+        <div class="slide-header">
+          <h2 class="slide-title">Raising <em>$4.5M Seed</em> to scale to 45 warehouses and $4.2M ARR in 18 months.</h2>
+          <span class="kicker tabular">18-MONTH RUNWAY TO SERIES A</span>
+        </div>
+        <div class="grid-12">
+          <div class="panel panel-top" style="grid-column:span 6;">
+            <div class="eyebrow">USE OF PROCEEDS ($4.5M)</div>
+            <div class="ledger-row"><span>Core Routing &amp; Edge Engineering</span><strong class="ledger-val">55%</strong></div>
+            <div class="ledger-row"><span>Enterprise Field Deployment &amp; GTM</span><strong class="ledger-val">30%</strong></div>
+            <div class="ledger-row"><span>Safety Certification &amp; Buffer</span><strong class="ledger-val">15%</strong></div>
+          </div>
+          <div class="panel" style="grid-column:span 6;">
+            <div class="eyebrow">18-MONTH MILESTONES</div>
+            <div class="ledger-row"><span>Q2 2027 · 24 Live Warehouses</span><strong class="ledger-val">$2.2M</strong></div>
+            <div class="ledger-row"><span>Q4 2027 · OEM Pre-Install Partner</span><strong class="ledger-val">$3.3M</strong></div>
+            <div class="ledger-row"><span>Q2 2028 · Series A Ready (45 Sites)</span><strong class="ledger-val" style="color:var(--accent-primary);">$4.2M</strong></div>
+          </div>
+        </div>
+        <footer class="slide-footer"><span>Folio Pitch Deck Lite · Upgrade to Pro for 3 themes &amp; 8 archetypes</span><span>founders@northstar.example</span></footer>
+      </section>
+    </main>
+  </div>
+  <div class="notes-drawer" id="notes"><div class="eyebrow" style="color:var(--accent-primary);">SPEAKER NOTES</div><p id="notesText" style="font-size:13.5px; color:var(--ink-secondary); line-height:1.5;"></p></div>
+  <div class="deck-hud">
+    <button class="hud-btn" id="prevBtn">Prev</button>
+    <span class="hud-btn tabular" id="counter">01 / 04</span>
+    <button class="hud-btn" id="nextBtn">Next</button>
+    <button class="hud-btn" id="notesBtn">Notes (N)</button>
+  </div>
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let cur = 0;
+    function scale() {
+      const s = Math.min(window.innerWidth / 1440, window.innerHeight / 810);
+      document.getElementById('stage').style.transform = `scale(${s})`;
+    }
+    function show(i) {
+      cur = (i + slides.length) % slides.length;
+      slides.forEach((el, idx) => el.classList.toggle('active', idx === cur));
+      document.getElementById('counter').textContent = `${String(cur + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+      document.getElementById('notesText').textContent = slides[cur].dataset.notes || '';
+    }
+    document.getElementById('prevBtn').onclick = () => show(cur - 1);
+    document.getElementById('nextBtn').onclick = () => show(cur + 1);
+    document.getElementById('notesBtn').onclick = () => document.getElementById('notes').classList.toggle('open');
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') show(cur + 1);
+      if (e.key === 'ArrowLeft') show(cur - 1);
+      if (e.key === 'n' || e.key === 'N') document.getElementById('notes').classList.toggle('open');
+    });
+    window.addEventListener('resize', scale);
+    scale(); show(0);
+  </script>
+</body>
+</html>

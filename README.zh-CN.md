@@ -1,0 +1,59 @@
+# Skill Studio Free — 出版物级 AI 编程代理技能包（免费精简版）
+
+> **告别千篇一律的紫渐变 AI PPT 与简陋 Markdown 更新日志。**
+> 专为 **Claude Code / Cursor / OpenAI Codex / Antigravity** 打造的 `SKILL.md` 规范技能包——纯 HTML/CSS + 内联 SVG 图表，**$0 外部 API 费用**，内置零依赖 Node.js 自动化质检脚本。
+
+[English README](./README.md)
+
+---
+
+## 仓库包含 2 套免费开源精简版（MIT 协议）
+
+| 技能目录 | 核心能力 | 包含主题 | 核心场景 | 自动化质检 |
+| :--- | :--- | :--- | :--- | :--- |
+| `folio-pitch-deck-lite/` | 16:9 瑞士排版融资 BP（键盘翻页 + 演讲备注 + 内联 SVG 图表 + PDF 导出） | `ivory-monograph`（象牙专刊浅色） | 种子/A 轮融资 BP | `verify-deck.mjs` |
+| `chronicle-release-hub-lite/` | 暗黑极客风交互式更新日志（标签筛选 + CLI 复制 + 内联 SVG 性能图） | `obsidian-telemetry`（黑曜遥测暗色） | 产品工程更新日志 | `verify-chronicle.mjs` |
+
+---
+
+## 10 秒快速安装
+
+下载或 Clone 本仓库后，将技能文件夹复制到你的 AI 工具 skills 目录即可：
+
+```bash
+# Claude Code 全局安装
+cp -r folio-pitch-deck-lite chronicle-release-hub-lite ~/.claude/skills/
+
+# Cursor 项目级安装
+mkdir -p .cursor/skills
+cp -r folio-pitch-deck-lite chronicle-release-hub-lite .cursor/skills/
+
+# Codex / Antigravity / 通用 .agents 目录
+mkdir -p ~/.agents/skills
+cp -r folio-pitch-deck-lite chronicle-release-hub-lite ~/.agents/skills/
+```
+
+无需 `npm install`，无需申请任何外部生图或图表 API Key。
+
+---
+
+## 免费精简版 vs. 完整 Pro 版对比
+
+想先零成本体验手感？直接用本仓库的 Lite 精简版即可。需要完整商业级主题与全场景矩阵时，欢迎一次性买断 Pro 版（无订阅费）：
+
+| 功能项 | 免费 Lite 版 | 单品 Pro 版 | **2 合 1 创始人组合包（省 27%）** |
+| :--- | :--- | :--- | :--- |
+| **Folio BP 主题数** | 1 套（象牙专刊） | **3 套**（+ 黑曜账本 / 陶土商业） | **全部 3 套** |
+| **BP 版式与图表引擎** | 4 种基础页 + 柱状图 | **8 种原型**（含 ARR 瀑布桥 / 2x2 象限 / ROI 回本曲线） | **全部 8 种** |
+| **Chronicle 发布站主题** | 1 套（黑曜遥测） | **3 套**（+ 雪花报刊 / 亚麻画册） | **全部 3 套** |
+| **发布站互动模式** | 1 种（更新日志） | **4 种**（+ 公开投票路线图 / 前后对比专刊 / 多语言 API 迁移） | **全部 4 种** |
+| **完整成品案例** | 2 个精简案例 | 3–4 个完整案例 | **全部 7 个高定案例 + 双语快速上手指南** |
+| **价格** | **¥0（免费）** | ¥49 / ¥39 | **¥69（立省 ¥19）** |
+
+---
+
+## 在线交互试玩 & 获取 Pro 完整版
+
+- **在线交互试玩官网**：`https://glovenone.github.io/skill-studio/`
+- **国内即买即下（面包多 · 微信/支付宝）**：`https://glovenone.github.io/skill-studio/?lang=zh#pricing`
+- **海外购买（Creem / Gumroad）**：`https://glovenone.github.io/skill-studio/#pricing`
