@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>B2B SaaS Revenue & Retention Audit — Northstar Cloud Systems</title>
+<style>
+  :root {
+    
+      --bg-page: #f5f7fa;
+      --bg-surface: #ffffff;
+      --bg-subtle: #edf1f6;
+      --ink-primary: #0f172a;
+      --ink-secondary: #334155;
+      --ink-muted: #64748b;
+      --border: #dce3ec;
+      --accent: #1e3a5f;
+      --accent-soft: rgba(30, 58, 95, 0.10);
+      --positive: #0f766e;
+      --positive-bg: #e6f4f1;
+      --warning: #b45309;
+      --warning-bg: #fef3e2;
+      --critical: #be123c;
+      --critical-bg: #fdecef;
+    
+    --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg-page);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    padding: 32px 24px 56px;
+  }
+  .page {
+    max-width: 1120px;
+    margin: 0 auto;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    padding: 40px 44px;
+  }
+  .masthead {
+    display: grid;
+    grid-template-columns: 1fr 240px;
+    gap: 32px;
+    padding-bottom: 28px;
+    border-bottom: 2px solid var(--ink-primary);
+    align-items: center;
+  }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-family: var(--font-serif);
+    font-size: 32px;
+    line-height: 1.2;
+    font-weight: 600;
+    color: var(--ink-primary);
+    margin-bottom: 12px;
+  }
+  .verdict {
+    font-size: 15px;
+    color: var(--ink-secondary);
+    max-width: 680px;
+    margin-bottom: 16px;
+  }
+  .meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+  }
+  .gauge-box {
+    text-align: center;
+    padding: 14px 12px 10px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+  }
+  .section {
+    margin-top: 32px;
+    break-inside: avoid;
+  }
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+    margin-bottom: 18px;
+  }
+  .section-head h2 {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
+  .section-tag {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--ink-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .kpi-card {
+    border: 1px solid var(--border);
+    background: var(--bg-surface);
+    padding: 16px 18px;
+  }
+  .kpi-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .kpi-value {
+    font-size: 28px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-primary);
+    margin: 6px 0 8px;
+  }
+  .kpi-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .kpi-bench {
+    font-size: 11px;
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 7px;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: var(--font-mono);
+    letter-spacing: 0.02em;
+  }
+  .badge-positive { background: var(--positive-bg); color: var(--positive); }
+  .badge-warning { background: var(--warning-bg); color: var(--warning); }
+  .badge-critical { background: var(--critical-bg); color: var(--critical); }
+  .two-col {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+  .two-col-wide {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+  .chart-frame {
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
+    padding: 16px;
+    text-align: center;
+  }
+  .chart-caption {
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+  }
+  .pillar-row { margin-bottom: 14px; }
+  .pillar-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+  .pillar-score { font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--accent); }
+  .bar-track { height: 6px; background: var(--bg-subtle); border: 1px solid var(--border); margin-bottom: 5px; }
+  .bar-fill { height: 100%; background: var(--accent); }
+  .pillar-note { font-size: 12.5px; color: var(--ink-secondary); }
+  .insight-box {
+    border-left: 3px solid var(--accent);
+    background: var(--bg-subtle);
+    padding: 16px 18px;
+  }
+  .insight-box h3 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .insight-box ul { padding-left: 16px; color: var(--ink-secondary); font-size: 13px; }
+  .insight-box li { margin-bottom: 8px; }
+  .legend-list { list-style: none; display: grid; gap: 10px; }
+  .legend-list li { display: flex; gap: 12px; align-items: flex-start; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .node-pill {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--accent); color: #ffffff;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono); font-size: 11px; font-weight: 700; flex-shrink: 0;
+  }
+  .legend-title { font-size: 13px; font-weight: 600; color: var(--ink-primary); }
+  .legend-sub { font-size: 11.5px; color: var(--ink-muted); font-family: var(--font-mono); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--ink-muted); border-bottom: 2px solid var(--border); padding: 10px 12px;
+  }
+  td { padding: 12px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--ink-secondary); }
+  .td-sub { font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  footer {
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+  }
+  @media print {
+    body { background: #ffffff; padding: 0; }
+    .page { border: none; padding: 18px 20px; max-width: 100%; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="masthead">
+    <div>
+      <div class="eyebrow">Quarterly Business Review & Growth Diagnostic</div>
+      <h1>B2B SaaS Revenue & Retention Audit</h1>
+      <p class="verdict">Net Dollar Retention recovered to 114% driven by mid-market seat expansion, while enterprise onboarding cycle time remains the primary bottleneck to accelerating ARR payback below 12 months.</p>
+      <div class="meta-strip">
+        <span>CLIENT: Northstar Cloud Systems</span>
+        <span>PERIOD: Q4 2026</span>
+        <span>PREPARED BY: Meridian Advisory Group</span>
+        <span>CLASSIFICATION: CONFIDENTIAL</span>
+      </div>
+    </div>
+    <div class="gauge-box">
+      <svg viewBox="0 0 220 132" width="220" height="132" role="img" aria-label="Diagnostic health score 82 out of 100">
+      <path d="M 25 110 A 85 85 0 0 1 195 110" fill="none" stroke="var(--border)" stroke-width="14" stroke-linecap="round"/>
+      <path d="M 25 110 A 85 85 0 0 1 195 110" fill="none" stroke="var(--accent)" stroke-width="14" stroke-linecap="round" stroke-dasharray="267.0" stroke-dashoffset="48.1"/>
+      <text x="110" y="92" text-anchor="middle" fill="var(--ink-primary)" font-size="34" font-weight="700" font-family="var(--font-sans)">82</text>
+      <text x="110" y="114" text-anchor="middle" fill="var(--ink-muted)" font-size="11" font-weight="600" letter-spacing="0.08em" font-family="var(--font-sans)">STRONG / 100</text>
+    </svg>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>01. Executive KPI Scorecard</h2>
+      <span class="section-tag">Actuals vs. Top-Quartile Benchmark</span>
+    </div>
+    <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Net Dollar Retention</div>
+          <div class="kpi-value">114.2%</div>
+          <div class="kpi-meta">
+            <span class="badge badge-positive">+4.8 pts QoQ</span>
+            <span class="kpi-bench">Target: 115%</span>
+          </div>
+          <div class="kpi-spark"><svg viewBox="0 0 120 32" width="120" height="32" role="img" aria-label="Metric trend sparkline">
+      <polyline points="4.0,26.0 32.0,21.1 60.0,18.7 88.0,13.8 116.0,6.0" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="116.0" cy="6.0" r="3" fill="var(--accent)"/>
+    </svg></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">CAC Payback Period</div>
+          <div class="kpi-value">13.4 mo</div>
+          <div class="kpi-meta">
+            <span class="badge badge-positive">-1.2 mo QoQ</span>
+            <span class="kpi-bench">Target: < 12 mo</span>
+          </div>
+          <div class="kpi-spark"><svg viewBox="0 0 120 32" width="120" height="32" role="img" aria-label="Metric trend sparkline">
+      <polyline points="4.0,6.0 32.0,8.9 60.0,13.9 88.0,17.4 116.0,26.0" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="116.0" cy="26.0" r="3" fill="var(--accent)"/>
+    </svg></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Trial-to-Paid Conv.</div>
+          <div class="kpi-value">18.6%</div>
+          <div class="kpi-meta">
+            <span class="badge badge-warning">-0.9 pts QoQ</span>
+            <span class="kpi-bench">Target: 22.0%</span>
+          </div>
+          <div class="kpi-spark"><svg viewBox="0 0 120 32" width="120" height="32" role="img" aria-label="Metric trend sparkline">
+      <polyline points="4.0,10.0 32.0,6.0 60.0,14.0 88.0,14.0 116.0,26.0" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="116.0" cy="26.0" r="3" fill="var(--accent)"/>
+    </svg></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Enterprise Churn</div>
+          <div class="kpi-value">4.1%</div>
+          <div class="kpi-meta">
+            <span class="badge badge-critical">+0.6 pts QoQ</span>
+            <span class="kpi-bench">Target: < 3.0%</span>
+          </div>
+          <div class="kpi-spark"><svg viewBox="0 0 120 32" width="120" height="32" role="img" aria-label="Metric trend sparkline">
+      <polyline points="4.0,26.0 32.0,22.7 60.0,17.7 88.0,16.0 116.0,6.0" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="116.0" cy="6.0" r="3" fill="var(--accent)"/>
+    </svg></div>
+        </div></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>02. Multi-Dimensional Capability Diagnostic</h2>
+      <span class="section-tag">5 Core Pillars &middot; Dashed = Industry Top Quartile</span>
+    </div>
+    <div class="two-col">
+      <div class="chart-frame">
+        <svg viewBox="0 0 420 284" width="100%" style="max-width:350px" role="img" aria-label="Capability radar chart">
+      <polygon points="210.0,117.6 233.2,134.5 224.4,161.8 195.6,161.8 186.8,134.5" fill="none" stroke="var(--border)" stroke-width="1"/><polygon points="210.0,93.2 256.4,126.9 238.7,181.5 181.3,181.5 163.6,126.9" fill="none" stroke="var(--border)" stroke-width="1"/><polygon points="210.0,68.0 280.4,119.1 253.5,201.9 166.5,201.9 139.6,119.1" fill="none" stroke="var(--border)" stroke-width="1"/>
+      <line x1="210.0" y1="142.0" x2="210.0" y2="68.0" stroke="var(--border)" stroke-width="1"/><line x1="210.0" y1="142.0" x2="280.4" y2="119.1" stroke="var(--border)" stroke-width="1"/><line x1="210.0" y1="142.0" x2="253.5" y2="201.9" stroke="var(--border)" stroke-width="1"/><line x1="210.0" y1="142.0" x2="166.5" y2="201.9" stroke="var(--border)" stroke-width="1"/><line x1="210.0" y1="142.0" x2="139.6" y2="119.1" stroke="var(--border)" stroke-width="1"/>
+      <polygon points="210.0,82.8 269.8,122.6 247.4,193.5 174.3,191.1 150.9,122.8" fill="none" stroke="var(--ink-muted)" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <polygon points="210.0,79.8 260.7,125.5 248.3,194.7 172.6,193.5 154.4,123.9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.2"/>
+      <text x="210.0" y="57.0" text-anchor="middle" fill="var(--ink-secondary)" font-size="11" font-weight="600" font-family="var(--font-sans)">Acquisition (84)</text><text x="294.6" y="118.5" text-anchor="start" fill="var(--ink-secondary)" font-size="11" font-weight="600" font-family="var(--font-sans)">Activation (72)</text><text x="262.3" y="218.0" text-anchor="start" fill="var(--ink-secondary)" font-size="11" font-weight="600" font-family="var(--font-sans)">Retention (88)</text><text x="157.7" y="218.0" text-anchor="end" fill="var(--ink-secondary)" font-size="11" font-weight="600" font-family="var(--font-sans)">Expansion (86)</text><text x="125.4" y="118.5" text-anchor="end" fill="var(--ink-secondary)" font-size="11" font-weight="600" font-family="var(--font-sans)">Unit Econ (79)</text>
+    </svg>
+        <div class="chart-caption">Solid: Current Audit Score &middot; Dashed: Top-Quartile Peer Benchmark</div>
+      </div>
+      <div>
+        <div class="pillar-row">
+          <div class="pillar-head">
+            <span class="pillar-name">Self-Serve Activation</span>
+            <span class="pillar-score">72 / 100</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:72%"></div></div>
+          <p class="pillar-note">41% of trial workspaces stall before connecting their first production data source during day 1-3.</p>
+        </div>
+        <div class="pillar-row">
+          <div class="pillar-head">
+            <span class="pillar-name">Mid-Market Expansion</span>
+            <span class="pillar-score">86 / 100</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:86%"></div></div>
+          <p class="pillar-note">Usage-based seat tiers generated $420k net expansion ARR with minimal sales-assist overhead.</p>
+        </div>
+        <div class="pillar-row">
+          <div class="pillar-head">
+            <span class="pillar-name">Enterprise Retention</span>
+            <span class="pillar-score">88 / 100</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:88%"></div></div>
+          <p class="pillar-note">Executive QBR cadence reduced at-risk renewals by 34% across accounts above $50k ACV.</p>
+        </div>
+        <div class="pillar-row">
+          <div class="pillar-head">
+            <span class="pillar-name">Unit Economics</span>
+            <span class="pillar-score">79 / 100</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:79%"></div></div>
+          <p class="pillar-note">Gross margin reached 81.4%, but paid search CAC rose 14% in North America.</p>
+        </div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>03. Quarterly Performance Trajectory &amp; Variance</h2>
+      <span class="section-tag">Net Dollar Retention (%) — Q1 to Q4 2026</span>
+    </div>
+    <div class="two-col-wide">
+      <div class="chart-frame">
+        <svg viewBox="0 0 560 210" width="100%" role="img" aria-label="Quarterly performance trend chart">
+      <defs>
+        <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.22"/>
+          <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.0"/>
+        </linearGradient>
+      </defs>
+      <line x1="44.0" y1="178.0" x2="536.0" y2="178.0" stroke="var(--border)" stroke-dasharray="3 3"/><text x="36.0" y="182.0" text-anchor="end" fill="var(--ink-muted)" font-size="10" font-family="var(--font-mono)">100%</text><line x1="44.0" y1="126.7" x2="536.0" y2="126.7" stroke="var(--border)" stroke-dasharray="3 3"/><text x="36.0" y="130.7" text-anchor="end" fill="var(--ink-muted)" font-size="10" font-family="var(--font-mono)">107%</text><line x1="44.0" y1="75.3" x2="536.0" y2="75.3" stroke="var(--border)" stroke-dasharray="3 3"/><text x="36.0" y="79.3" text-anchor="end" fill="var(--ink-muted)" font-size="10" font-family="var(--font-mono)">113%</text><line x1="44.0" y1="24.0" x2="536.0" y2="24.0" stroke="var(--border)" stroke-dasharray="3 3"/><text x="36.0" y="28.0" text-anchor="end" fill="var(--ink-muted)" font-size="10" font-family="var(--font-mono)">120%</text>
+      <path d="M 44.0 124.1 L 208.0 108.7 L 372.0 93.3 L 536.0 70.2 L 536.0 178.0 L 44.0 178.0 Z" fill="url(#areaGrad)"/>
+      <path d="M 44.0 101.0 L 208.0 85.6 L 372.0 77.9 L 536.0 62.5" fill="none" stroke="var(--ink-muted)" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <path d="M 44.0 124.1 L 208.0 108.7 L 372.0 93.3 L 536.0 70.2" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="44.0" cy="124.1" r="4" fill="var(--bg-surface)" stroke="var(--accent)" stroke-width="2.2"/><text x="44.0" y="114.1" text-anchor="middle" fill="var(--ink-primary)" font-size="11" font-weight="600" font-family="var(--font-mono)">107%</text><circle cx="208.0" cy="108.7" r="4" fill="var(--bg-surface)" stroke="var(--accent)" stroke-width="2.2"/><text x="208.0" y="98.7" text-anchor="middle" fill="var(--ink-primary)" font-size="11" font-weight="600" font-family="var(--font-mono)">109%</text><circle cx="372.0" cy="93.3" r="4" fill="var(--bg-surface)" stroke="var(--accent)" stroke-width="2.2"/><text x="372.0" y="83.3" text-anchor="middle" fill="var(--ink-primary)" font-size="11" font-weight="600" font-family="var(--font-mono)">111%</text><circle cx="536.0" cy="70.2" r="4" fill="var(--bg-surface)" stroke="var(--accent)" stroke-width="2.2"/><text x="536.0" y="60.2" text-anchor="middle" fill="var(--ink-primary)" font-size="11" font-weight="600" font-family="var(--font-mono)">114%</text>
+      <text x="44.0" y="200.0" text-anchor="middle" fill="var(--ink-muted)" font-size="11" font-family="var(--font-sans)">Q1 26</text><text x="208.0" y="200.0" text-anchor="middle" fill="var(--ink-muted)" font-size="11" font-family="var(--font-sans)">Q2 26</text><text x="372.0" y="200.0" text-anchor="middle" fill="var(--ink-muted)" font-size="11" font-family="var(--font-sans)">Q3 26</text><text x="536.0" y="200.0" text-anchor="middle" fill="var(--ink-muted)" font-size="11" font-family="var(--font-sans)">Q4 26</text>
+    </svg>
+        <div class="chart-caption">Solid Line: Client Actuals &middot; Dashed Line: Plan Target</div>
+      </div>
+      <div class="insight-box">
+        <h3>Key Variance Drivers</h3>
+        <ul>
+          <li><strong>Expansion outpaced contraction 3.1x:</strong> Automated seat overage notifications converted 62% of power teams into annual upgrades.</li><li><strong>Onboarding drag in enterprise:</strong> Security questionnaires and SSO setup averaged 19 business days, delaying time-to-first-value.</li><li><strong>Paid channel saturation:</strong> Blended paid-search CPL increased 14% while organic documentation referrals maintained a 28% conversion rate.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>04. Strategic Prioritization Matrix</h2>
+      <span class="section-tag">Impact vs. Implementation Effort</span>
+    </div>
+    <div class="two-col-wide">
+      <div class="chart-frame">
+        <svg viewBox="0 0 440 260" width="100%" role="img" aria-label="Impact versus effort prioritization matrix">
+      <rect x="36.0" y="20.0" width="194.0" height="106.0" fill="var(--positive-bg)" opacity="0.55"/>
+      <rect x="36.0" y="20.0" width="388.0" height="212.0" fill="none" stroke="var(--border)" stroke-width="1"/>
+      <line x1="230.0" y1="20.0" x2="230.0" y2="232.0" stroke="var(--border)" stroke-dasharray="4 3"/>
+      <line x1="36.0" y1="126.0" x2="424.0" y2="126.0" stroke="var(--border)" stroke-dasharray="4 3"/>
+      <text x="44.0" y="36.0" fill="var(--positive)" font-size="10" font-weight="700" letter-spacing="0.06em" font-family="var(--font-sans)">QUICK WINS</text>
+      <text x="238.0" y="36.0" fill="var(--ink-muted)" font-size="10" font-weight="700" letter-spacing="0.06em" font-family="var(--font-sans)">STRATEGIC BETS</text>
+      <text x="44.0" y="224.0" fill="var(--ink-muted)" font-size="10" font-weight="600" letter-spacing="0.06em" font-family="var(--font-sans)">FILL-INS</text>
+      <text x="238.0" y="224.0" fill="var(--ink-muted)" font-size="10" font-weight="600" letter-spacing="0.06em" font-family="var(--font-sans)">DEPRIORITIZE</text>
+      <text x="230.0" y="254.0" text-anchor="middle" fill="var(--ink-secondary)" font-size="11" font-weight="600" font-family="var(--font-sans)">IMPLEMENTATION EFFORT (LOW TO HIGH)</text>
+      <text x="13" y="126.0" text-anchor="middle" fill="var(--ink-secondary)" font-size="11" font-weight="600" font-family="var(--font-sans)" transform="rotate(-90 13 126.0)">BUSINESS IMPACT</text>
+      <circle cx="121.4" cy="70.9" r="12" fill="var(--accent)"/><text x="121.4" y="74.9" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700" font-family="var(--font-mono)">1</text><circle cx="167.9" cy="87.8" r="12" fill="var(--accent)"/><text x="167.9" y="91.8" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700" font-family="var(--font-mono)">2</text><circle cx="315.4" cy="70.9" r="12" fill="var(--accent)"/><text x="315.4" y="74.9" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700" font-family="var(--font-mono)">3</text><circle cx="299.8" cy="113.3" r="12" fill="var(--accent)"/><text x="299.8" y="117.3" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700" font-family="var(--font-mono)">4</text><circle cx="144.6" cy="159.9" r="12" fill="var(--accent)"/><text x="144.6" y="163.9" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700" font-family="var(--font-mono)">5</text>
+    </svg>
+      </div>
+      <ul class="legend-list">
+        <li>
+          <span class="node-pill">1</span>
+          <div>
+            <div class="legend-title">Guided Day-1 Data Connector Checklist</div>
+            <div class="legend-sub">Impact: High (+3.2 pts activation) &middot; Effort: Low (2 wks)</div>
+          </div>
+        </li>
+        <li>
+          <span class="node-pill">2</span>
+          <div>
+            <div class="legend-title">Pre-Built Security & SOC2 Trust Packet</div>
+            <div class="legend-sub">Impact: High (-8 days sales cycle) &middot; Effort: Low (2 wks)</div>
+          </div>
+        </li>
+        <li>
+          <span class="node-pill">3</span>
+          <div>
+            <div class="legend-title">Self-Serve Annual Plan Migration Flow</div>
+            <div class="legend-sub">Impact: High (+$380k cash flow) &middot; Effort: High (6 wks)</div>
+          </div>
+        </li>
+        <li>
+          <span class="node-pill">4</span>
+          <div>
+            <div class="legend-title">Usage Telemetry Alerts for CSMs</div>
+            <div class="legend-sub">Impact: Medium (-1.1 pts churn) &middot; Effort: High (5 wks)</div>
+          </div>
+        </li>
+        <li>
+          <span class="node-pill">5</span>
+          <div>
+            <div class="legend-title">In-App Contextual Help Micro-Tours</div>
+            <div class="legend-sub">Impact: Low (+0.8 pts activation) &middot; Effort: Low (1 wk)</div>
+          </div>
+        </li></ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>05. 90-Day Execution Roadmap</h2>
+      <span class="section-tag">Sequenced Action Plan &amp; Ownership</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Horizon</th>
+          <th>Initiative &amp; Deliverable</th>
+          <th>Owner</th>
+          <th>Est. Impact</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="mono">Days 1-30</td>
+          <td><strong>Launch Guided Day-1 Connector Onboarding</strong><div class="td-sub">Interactive 3-step setup checklist with sample dataset fallback.</div></td>
+          <td>Product Growth</td>
+          <td class="mono">+3.2% Conv.</td>
+          <td><span class="badge badge-positive">In Progress</span></td>
+        </tr>
+        <tr>
+          <td class="mono">Days 1-30</td>
+          <td><strong>Publish Self-Serve Security Trust Packet</strong><div class="td-sub">Pre-answered SIG Lite, SOC2 Type II summary, and architecture diagram.</div></td>
+          <td>Solutions Eng.</td>
+          <td class="mono">-8d Cycle</td>
+          <td><span class="badge badge-positive">Ready</span></td>
+        </tr>
+        <tr>
+          <td class="mono">Days 31-60</td>
+          <td><strong>Deploy Automated CSM Health Scoring</strong><div class="td-sub">Trigger proactive outreach when weekly active seats drop >20%.</div></td>
+          <td>Customer Success</td>
+          <td class="mono">-1.1% Churn</td>
+          <td><span class="badge badge-warning">Planned</span></td>
+        </tr>
+        <tr>
+          <td class="mono">Days 61-90</td>
+          <td><strong>Rebalance Paid Search to Organic SEO</strong><div class="td-sub">Shift 25% of high-CAC paid spend into high-intent comparison hubs.</div></td>
+          <td>Demand Gen</td>
+          <td class="mono">-1.5m Payback</td>
+          <td><span class="badge badge-warning">Planned</span></td>
+        </tr></tbody>
+    </table>
+  </section>
+
+  <footer>
+    <span>Meridian Advisory Group &middot; Briefing Audit Report</span>
+    <span>Prepared exclusively for Northstar Cloud Systems &middot; Q4 2026</span>
+  </footer>
+</main>
+</body>
+</html>

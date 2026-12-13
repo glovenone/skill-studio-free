@@ -19,14 +19,19 @@
 
 ![Chronicle Release Hub Lite 黑曜遥测更新日志预览](./assets/chronicle-release-hub-preview.png)
 
+### 3. `briefing-audit-report-lite` — 石板专刊（咨询机构级客户体检与 QBR 复盘报告）
+
+![Briefing Audit Report Lite 咨询级客户体检报告预览](./assets/briefing-audit-report-preview.png)
+
 ---
 
-## 仓库包含 2 套免费开源精简版（MIT 协议）
+## 仓库包含 3 套免费开源精简版（MIT 协议）
 
 | 技能目录 | 核心能力 | 包含主题 | 核心场景 | 自动化质检 |
 | :--- | :--- | :--- | :--- | :--- |
 | `folio-pitch-deck-lite/` | 16:9 瑞士排版融资 BP（键盘翻页 + 演讲备注 + 内联 SVG 图表 + PDF 导出） | `ivory-monograph`（象牙专刊浅色） | 种子/A 轮融资 BP | `verify-deck.mjs` |
 | `chronicle-release-hub-lite/` | 暗黑极客风交互式更新日志（标签筛选 + CLI 复制 + 内联 SVG 性能图） | `obsidian-telemetry`（黑曜遥测暗色） | 产品工程更新日志 | `verify-chronicle.mjs` |
+| `briefing-audit-report-lite/` | 咨询机构级客户体检与季度复盘报告（内联 SVG 仪表盘/雷达图/趋势图/四象限 + PDF 打印） | `editorial-slate`（石板专刊浅色） | 客户体检 / QBR 复盘 | `validate_report.py` |
 
 ---
 
