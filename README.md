@@ -27,6 +27,10 @@
 
 ![Briefing Audit Report Lite — Editorial Slate Consulting QBR](./assets/briefing-audit-report-preview.png)
 
+### 4. `atelier-drop-page-lite` — Gallery Ivory (Product Launch Drop & Competitor Comparison)
+
+![Atelier Drop Page Lite — Gallery Ivory Launch & Comparison Microsite](./assets/atelier-drop-page-preview.png)
+
 ---
 
 ## Included Free Skills (MIT Open Source)
@@ -36,6 +40,7 @@
 | [`folio-pitch-deck-lite/`](./folio-pitch-deck-lite/) | 16:9 Swiss Editorial Pitch Decks with inline SVG growth charts, speaker notes & PDF print | `ivory-monograph` (Warm Light) | Seed / Series A Investor Pitch | `scripts/verify-deck.mjs` |
 | [`chronicle-release-hub-lite/`](./chronicle-release-hub-lite/) | Interactive Dark Engineering Changelogs with tag filters, copyable CLI & SVG telemetry | `obsidian-telemetry` (Matte Dark) | Product Engineering Changelog | `scripts/verify-chronicle.mjs` |
 | [`briefing-audit-report-lite/`](./briefing-audit-report-lite/) | Management Consulting Client Audits & QBRs with inline SVG gauge, radar, trend & 2x2 matrix | `editorial-slate` (Warm Alabaster) | Client Health Check / QBR | `scripts/validate_report.py` |
+| [`atelier-drop-page-lite/`](./atelier-drop-page-lite/) | High-Converting Product Launch Drop & Competitor Comparison Microsites with inline SVG benchmarks & TCO calculator | `gallery-ivory` (Warm Alabaster) | Product Launch / `/vs-competitor` | `scripts/validate_drop.py` |
 
 ---
 

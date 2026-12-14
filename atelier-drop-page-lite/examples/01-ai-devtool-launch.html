@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vektor DB 2.0 — Local-First Vector Engine Launch &amp; Benchmark</title>
+<style>
+  :root {
+    --bg-page: #f7f5f0;
+    --bg-surface: #ffffff;
+    --bg-subtle: #efece4;
+    --ink-primary: #161614;
+    --ink-secondary: #4e4d47;
+    --ink-muted: #78766e;
+    --border-hairline: #ddd8cc;
+    --accent: #c83e2b;
+    --accent-soft: #f9e6e3;
+    --positive: #1f6f50;
+    --positive-soft: #e3f2ec;
+    --warn: #a16207;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg-page);
+    color: var(--ink-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .num { font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+
+  header {
+    border-bottom: 1px solid var(--border-hairline);
+    background: var(--bg-page);
+  }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 700; font-size: 15px; letter-spacing: -0.02em; color: var(--ink-primary);
+    text-decoration: none;
+  }
+  .badge {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 3px; background: var(--accent-soft); color: var(--accent);
+  }
+  .nav-links { display: flex; gap: 24px; align-items: center; font-size: 13px; color: var(--ink-secondary); }
+  .nav-links a { color: inherit; text-decoration: none; }
+  .nav-links a:hover { color: var(--ink-primary); }
+  .nav-links a.btn-primary, .nav-links a.btn-primary:hover { color: #ffffff; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--ink-primary); color: #ffffff; border: 1px solid var(--ink-primary);
+    padding: 10px 18px; border-radius: 4px; font-size: 13px; font-weight: 600;
+    text-decoration: none; cursor: pointer;
+  }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; color: var(--ink-primary); border: 1px solid var(--border-hairline);
+    padding: 10px 18px; border-radius: 4px; font-size: 13px; font-weight: 600;
+    text-decoration: none; cursor: pointer;
+  }
+
+  .hero { padding: 56px 0 44px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 14px;
+  }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 46px; line-height: 1.08; letter-spacing: -0.025em; font-weight: 400;
+    margin-bottom: 18px;
+  }
+  .hero-sub { font-size: 17px; color: var(--ink-secondary); max-width: 540px; margin-bottom: 26px; }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .cmd-pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--bg-surface); border: 1px solid var(--border-hairline);
+    padding: 9px 14px; border-radius: 4px; font-size: 13px; color: var(--ink-primary);
+  }
+
+  .hero-card {
+    background: var(--bg-surface); border: 1px solid var(--border-hairline);
+    border-radius: 6px; padding: 24px;
+  }
+  .card-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-bottom: 1px solid var(--border-hairline); padding-bottom: 12px; margin-bottom: 18px;
+  }
+  .card-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+  .card-meta { font-size: 12px; color: var(--ink-muted); }
+
+  .proof-strip {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--border-hairline); border-bottom: 1px solid var(--border-hairline);
+    background: var(--bg-surface); margin-bottom: 48px;
+  }
+  .proof-cell { padding: 22px 24px; border-right: 1px solid var(--border-hairline); }
+  .proof-cell:last-child { border-right: none; }
+  .proof-val { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink-primary); }
+  .proof-label { font-size: 12px; color: var(--ink-muted); margin-top: 4px; }
+
+  section { margin-bottom: 56px; }
+  .sec-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 20px; gap: 20px; flex-wrap: wrap; }
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 30px; font-weight: 400; letter-spacing: -0.02em;
+  }
+  .sec-desc { font-size: 14px; color: var(--ink-secondary); max-width: 520px; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .panel {
+    background: var(--bg-surface); border: 1px solid var(--border-hairline);
+    border-radius: 6px; padding: 24px;
+  }
+
+  .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filter-btn {
+    padding: 6px 12px; font-size: 12px; font-weight: 600; border-radius: 4px;
+    border: 1px solid var(--border-hairline); background: var(--bg-surface); color: var(--ink-secondary);
+    cursor: pointer;
+  }
+  .filter-btn.active { background: var(--ink-primary); color: #ffffff; border-color: var(--ink-primary); }
+
+  .table-wrap {
+    background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 6px; overflow-x: auto;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--border-hairline); }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); background: var(--bg-subtle); }
+  th.highlight, td.highlight { background: #fdfbf7; border-left: 1px solid var(--border-hairline); border-right: 1px solid var(--border-hairline); }
+  th.highlight { color: var(--accent); font-weight: 700; }
+  tr:last-child td { border-bottom: none; }
+  .cell-flex { display: inline-flex; align-items: center; gap: 8px; }
+
+  .calc-box {
+    display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items: center;
+    background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 6px; padding: 28px;
+  }
+  .slider-row { margin-bottom: 18px; }
+  .slider-label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+  input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .savings-card { background: var(--bg-subtle); border: 1px solid var(--border-hairline); border-radius: 4px; padding: 20px; }
+  .savings-big { font-size: 36px; font-weight: 700; color: var(--positive); letter-spacing: -0.02em; }
+
+  footer {
+    border-top: 1px solid var(--border-hairline); padding: 28px 0 44px;
+    font-size: 12.5px; color: var(--ink-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+
+  @media (max-width: 860px) {
+    .hero, .two-col, .calc-box { grid-template-columns: 1fr; }
+    .proof-strip { grid-template-columns: repeat(2, 1fr); }
+    h1 { font-size: 36px; }
+  }
+  @media print {
+    body { background: #ffffff; }
+    .filter-bar, .btn-primary, .btn-secondary { display: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="16" height="16" rx="2" stroke="#161614" stroke-width="1.8"/>
+        <path d="M6 14L10 6L14 14" stroke="#c83e2b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Vektor DB <span class="badge">v2.0 Launch</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#benchmarks">Benchmarks</a>
+      <a href="#compare">vs. Cloud Vector DBs</a>
+      <a href="#tco">TCO Calculator</a>
+      <a class="btn-primary" href="#tco">Install Free CLI</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="8" cy="8" r="6" stroke="#c83e2b" stroke-width="1.8"/>
+          <circle cx="8" cy="8" r="2.5" fill="#c83e2b"/>
+        </svg>
+        Release Drop · Dec 2026
+      </div>
+      <h1>Sub-millisecond vector search without the cloud tax.</h1>
+      <p class="hero-sub">Vektor DB 2.0 embeds directly into your agent runtime. Run 10M hybrid embeddings on a single NVMe node with zero network hops, zero egress fees, and deterministic recall.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#compare">Compare vs. Pinecone &amp; Weaviate</a>
+        <div class="cmd-pill num">curl -fsSL https://vektor.local/install | sh</div>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="card-head">
+        <span class="card-title">P99 Query Latency (10M Vectors, 1536d)</span>
+        <span class="card-meta num">Lower is better</span>
+      </div>
+      <svg viewBox="0 0 460 190" width="100%" role="img" aria-label="P99 Query Latency Benchmark Bar Chart">
+        <text x="0" y="22" font-size="12" font-weight="700" fill="#161614">Vektor DB 2.0 (Local NVMe)</text>
+        <rect x="0" y="30" width="38" height="22" rx="3" fill="#c83e2b"/>
+        <text x="46" y="46" font-size="12" font-weight="700" fill="#c83e2b" font-family="ui-monospace, monospace">1.4 ms</text>
+
+        <text x="0" y="80" font-size="12" fill="#4e4d47">Pinecone Serverless (us-east-1)</text>
+        <rect x="0" y="88" width="228" height="22" rx="3" fill="#bdb8ac"/>
+        <text x="236" y="104" font-size="12" fill="#4e4d47" font-family="ui-monospace, monospace">38.6 ms (27x slower)</text>
+
+        <text x="0" y="138" font-size="12" fill="#4e4d47">Weaviate Cloud Standard</text>
+        <rect x="0" y="146" width="268" height="22" rx="3" fill="#d5d0c4"/>
+        <text x="276" y="162" font-size="12" fill="#4e4d47" font-family="ui-monospace, monospace">46.2 ms (33x slower)</text>
+      </svg>
+    </div>
+  </section>
+
+  <div class="proof-strip">
+    <div class="proof-cell">
+      <div class="proof-val num">1.4 ms</div>
+      <div class="proof-label">P99 hybrid search at 10M vectors</div>
+    </div>
+    <div class="proof-cell">
+      <div class="proof-val num">-84%</div>
+      <div class="proof-label">Average 12-month infrastructure TCO</div>
+    </div>
+    <div class="proof-cell">
+      <div class="proof-val num">99.2%</div>
+      <div class="proof-label">Recall@10 with binary quantization</div>
+    </div>
+    <div class="proof-cell">
+      <div class="proof-val num">12 min</div>
+      <div class="proof-label">Median migration from Pinecone SDK</div>
+    </div>
+  </div>
+
+  <section id="benchmarks">
+    <div class="sec-head">
+      <div>
+        <h2>12-Month Cost Curve &amp; Throughput</h2>
+        <p class="sec-desc">Cloud vector databases scale billing linearly with read units and pod hours. Vektor DB 2.0 runs on flat compute with zero per-query charges.</p>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="panel">
+        <div class="card-head">
+          <span class="card-title">Cumulative 12-Month TCO (5M Vectors, 40M Queries/mo)</span>
+          <span class="card-meta num">USD</span>
+        </div>
+        <svg viewBox="0 0 480 210" width="100%" role="img" aria-label="12-Month Cumulative TCO Line Chart">
+          <line x1="48" y1="20" x2="48" y2="170" stroke="#ddd8cc" stroke-width="1"/>
+          <line x1="48" y1="170" x2="456" y2="170" stroke="#ddd8cc" stroke-width="1"/>
+          <line x1="48" y1="95" x2="456" y2="95" stroke="#efece4" stroke-dasharray="3 3"/>
+          <line x1="48" y1="30" x2="456" y2="30" stroke="#efece4" stroke-dasharray="3 3"/>
+          <text x="6" y="34" font-size="11" fill="#78766e" font-family="ui-monospace, monospace">$18k</text>
+          <text x="12" y="99" font-size="11" fill="#78766e" font-family="ui-monospace, monospace">$9k</text>
+          <text x="24" y="174" font-size="11" fill="#78766e" font-family="ui-monospace, monospace">$0</text>
+          <polyline fill="none" stroke="#8f8c82" stroke-width="2.2" points="48,162 150,130 252,96 354,62 456,28"/>
+          <text x="358" y="24" font-size="11" font-weight="600" fill="#4e4d47">Cloud Vector DB ($17,400)</text>
+          <polyline fill="none" stroke="#c83e2b" stroke-width="2.8" points="48,166 150,162 252,158 354,154 456,150"/>
+          <text x="312" y="143" font-size="11" font-weight="700" fill="#c83e2b">Vektor DB 2.0 ($2,160)</text>
+          <text x="48" y="192" font-size="11" fill="#78766e">M1</text>
+          <text x="150" y="192" font-size="11" fill="#78766e">M3</text>
+          <text x="252" y="192" font-size="11" fill="#78766e">M6</text>
+          <text x="354" y="192" font-size="11" fill="#78766e">M9</text>
+          <text x="440" y="192" font-size="11" fill="#78766e">M12</text>
+        </svg>
+      </div>
+      <div class="panel">
+        <div class="card-head">
+          <span class="card-title">Zero-Downtime Migration Architecture</span>
+          <span class="card-meta">3-Step CLI Switch</span>
+        </div>
+        <svg viewBox="0 0 480 210" width="100%" role="img" aria-label="Migration Architecture Diagram">
+          <rect x="12" y="42" width="128" height="72" rx="4" fill="#f7f5f0" stroke="#ddd8cc"/>
+          <text x="26" y="72" font-size="12" font-weight="700" fill="#161614">1. Snapshot</text>
+          <text x="26" y="92" font-size="11" fill="#4e4d47">Export Parquet</text>
+
+          <line x1="140" y1="78" x2="174" y2="78" stroke="#c83e2b" stroke-width="2"/>
+          <polygon points="174,73 184,78 174,83" fill="#c83e2b"/>
+
+          <rect x="184" y="42" width="128" height="72" rx="4" fill="#f9e6e3" stroke="#c83e2b"/>
+          <text x="198" y="72" font-size="12" font-weight="700" fill="#c83e2b">2. Quantize</text>
+          <text x="198" y="92" font-size="11" fill="#4e4d47">4x RAM compression</text>
+
+          <line x1="312" y1="78" x2="346" y2="78" stroke="#1f6f50" stroke-width="2"/>
+          <polygon points="346,73 356,78 346,83" fill="#1f6f50"/>
+
+          <rect x="356" y="42" width="112" height="72" rx="4" fill="#e3f2ec" stroke="#1f6f50"/>
+          <text x="370" y="72" font-size="12" font-weight="700" fill="#1f6f50">3. Cutover</text>
+          <text x="370" y="92" font-size="11" fill="#4e4d47">Drop-in SDK</text>
+
+          <text x="12" y="156" font-size="12" fill="#4e4d47">Compatible with OpenAI, Cohere, and local BGE embeddings.</text>
+          <text x="12" y="176" font-size="12" fill="#78766e" font-family="ui-monospace, monospace">vektor migrate --from pinecone --index prod-rag</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="sec-head">
+      <div>
+        <h2>Feature Parity Matrix</h2>
+        <p class="sec-desc">Filter by engineering priority to verify exact differences before switching.</p>
+      </div>
+      <div class="filter-bar" role="group" aria-label="Filter comparison rows">
+        <button class="filter-btn active" data-filter="all">All Criteria</button>
+        <button class="filter-btn" data-filter="perf">Performance</button>
+        <button class="filter-btn" data-filter="ops">Ops &amp; Privacy</button>
+        <button class="filter-btn" data-filter="cost">Pricing</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th class="highlight">Vektor DB 2.0</th>
+            <th>Pinecone Serverless</th>
+            <th>Weaviate Cloud</th>
+          </tr>
+        </thead>
+        <tbody id="matrix-body">
+          <tr data-cat="perf">
+            <td><strong>Embedded In-Process Mode</strong> (0 network hops)</td>
+            <td class="highlight"><span class="cell-flex"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#e3f2ec"/><path d="M6 10.2l2.6 2.6L14.2 7.2" stroke="#1f6f50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Native Rust/Py/TS</span></td>
+            <td><span class="cell-flex"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6.5 6.5l7 7M13.5 6.5l-7 7" stroke="#78766e" stroke-width="1.8" stroke-linecap="round"/></svg> Cloud HTTP only</span></td>
+            <td><span class="cell-flex"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" stroke="#a16207" stroke-width="1.5"/><path d="M6.5 10h7" stroke="#a16207" stroke-width="2" stroke-linecap="round"/></svg> Beta (Linux only)</span></td>
+          </tr>
+          <tr data-cat="perf">
+            <td><strong>Hybrid BM25 + Dense RRF</strong></td>
+            <td class="highlight"><span class="cell-flex"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#e3f2ec"/><path d="M6 10.2l2.6 2.6L14.2 7.2" stroke="#1f6f50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Built-in single pass</span></td>
+            <td><span class="cell-flex"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" stroke="#a16207" stroke-width="1.5"/><path d="M6.5 10h7" stroke="#a16207" stroke-width="2" stroke-linecap="round"/></svg> Requires sparse index</span></td>
+            <td><span class="cell-flex"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#e3f2ec"/><path d="M6 10.2l2.6 2.6L14.2 7.2" stroke="#1f6f50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Supported</span></td>
+          </tr>
+          <tr data-cat="ops">
+            <td><strong>Air-Gapped &amp; Local Laptop Dev</strong></td>
+            <td class="highlight"><span class="cell-flex"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#e3f2ec"/><path d="M6 10.2l2.6 2.6L14.2 7.2" stroke="#1f6f50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Single 14 MB binary</span></td>
+            <td><span class="cell-flex"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6.5 6.5l7 7M13.5 6.5l-7 7" stroke="#78766e" stroke-width="1.8" stroke-linecap="round"/></svg> Internet required</span></td>
+            <td><span class="cell-flex"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" stroke="#a16207" stroke-width="1.5"/><path d="M6.5 10h7" stroke="#a16207" stroke-width="2" stroke-linecap="round"/></svg> Docker compose</span></td>
+          </tr>
+          <tr data-cat="cost">
+            <td><strong>Per-Query Read Unit Billing</strong></td>
+            <td class="highlight"><span class="cell-flex"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#e3f2ec"/><path d="M6 10.2l2.6 2.6L14.2 7.2" stroke="#1f6f50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> $0 forever</span></td>
+            <td><span class="cell-flex"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6.5 6.5l7 7M13.5 6.5l-7 7" stroke="#78766e" stroke-width="1.8" stroke-linecap="round"/></svg> Metered RU/WU</span></td>
+            <td><span class="cell-flex"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6.5 6.5l7 7M13.5 6.5l-7 7" stroke="#78766e" stroke-width="1.8" stroke-linecap="round"/></svg> Dimension-metered</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="tco">
+    <div class="sec-head">
+      <div>
+        <h2>Estimate Your Annual Savings</h2>
+        <p class="sec-desc">Adjust your monthly query volume to compare managed vector cloud spend against a single Vektor DB 2.0 node.</p>
+      </div>
+    </div>
+    <div class="calc-box">
+      <div>
+        <div class="slider-row">
+          <div class="slider-label"><span>Monthly Queries</span><span class="num" id="q-val">40M / mo</span></div>
+          <input id="q-slider" type="range" min="10" max="200" step="10" value="40">
+        </div>
+        <div class="slider-row">
+          <div class="slider-label"><span>Stored Vectors (1536d)</span><span class="num" id="v-val">5M vectors</span></div>
+          <input id="v-slider" type="range" min="1" max="50" step="1" value="5">
+        </div>
+      </div>
+      <div class="savings-card">
+        <div class="card-meta" style="margin-bottom:6px;">Estimated Annual Savings</div>
+        <div class="savings-big num" id="save-val">$15,240 / yr</div>
+        <div class="card-meta num" id="breakdown-val" style="margin-top:8px;">Cloud: $17,400/yr vs. Vektor: $2,160/yr</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>Vektor DB 2.0 — Built with Atelier Drop Page (Gallery Ivory Theme)</span>
+  <span class="num">Zero external CDNs · $0 API runtime cost</span>
+</footer>
+
+<script>
+  document.querySelectorAll('.filter-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      var f = btn.getAttribute('data-filter');
+      document.querySelectorAll('#matrix-body tr').forEach(function(row) {
+        row.style.display = (f === 'all' || row.getAttribute('data-cat') === f) ? '' : 'none';
+      });
+    });
+  });
+  function updateCalc() {
+    var q = Number(document.getElementById('q-slider').value);
+    var v = Number(document.getElementById('v-slider').value);
+    document.getElementById('q-val').textContent = q + 'M / mo';
+    document.getElementById('v-val').textContent = v + 'M vectors';
+    var cloudYr = Math.round((q * 28 + v * 66) * 12);
+    var vektorYr = Math.round((120 + v * 12) * 12);
+    var save = Math.max(0, cloudYr - vektorYr);
+    document.getElementById('save-val').textContent = '$' + save.toLocaleString() + ' / yr';
+    document.getElementById('breakdown-val').textContent = 'Cloud: $' + cloudYr.toLocaleString() + '/yr vs. Vektor: $' + vektorYr.toLocaleString() + '/yr';
+  }
+  document.getElementById('q-slider').addEventListener('input', updateCalc);
+  document.getElementById('v-slider').addEventListener('input', updateCalc);
+  updateCalc();
+</script>
+</body>
+</html>
