@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meridian Pay — Trust Center &amp; Security Whitepaper</title>
+<style>
+/* Sentinel Trust Center — Theme 2: Swiss Ledger (Editorial White / FinTech & SaaS) */
+:root {
+  --bg-page: #FAF9F6;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #F3F1EC;
+  --border-subtle: #E4E1D8;
+  --border-strong: #C9C4B6;
+  --text-primary: #111318;
+  --text-secondary: #4A5160;
+  --text-muted: #767E8F;
+  --accent-primary: #1D4ED8;
+  --accent-soft: rgba(29, 78, 216, 0.08);
+  --accent-secondary: #0F766E;
+  --status-ok: #0F766E;
+  --status-warn: #B45309;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+header.topbar {
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  gap: 16px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 650;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+}
+.brand-sub {
+  color: var(--text-muted);
+  font-weight: 400;
+  font-size: 13px;
+  border-left: 1px solid var(--border-subtle);
+  padding-left: 10px;
+}
+.top-actions { display: flex; align-items: center; gap: 10px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 550;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+.btn-primary {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #FFFFFF;
+}
+section.hero {
+  padding: 52px 0 36px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  margin-bottom: 18px;
+}
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--status-ok);
+}
+h1 {
+  font-size: 34px;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  margin-bottom: 12px;
+}
+.hero-desc {
+  max-width: 760px;
+  color: var(--text-secondary);
+  font-size: 15.5px;
+  margin-bottom: 28px;
+}
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.metric-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 16px 18px;
+}
+.metric-val {
+  font-size: 24px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+.metric-lbl {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.block { padding: 40px 0; border-bottom: 1px solid var(--border-subtle); }
+.block-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 16px;
+}
+h2 {
+  font-size: 20px;
+  letter-spacing: -0.015em;
+}
+.block-kicker {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.cert-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 18px 20px;
+}
+.cert-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  gap: 8px;
+}
+.cert-name { font-weight: 650; font-size: 15.5px; }
+.badge-ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--status-ok);
+  background: var(--accent-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.cert-meta { font-size: 12.5px; color: var(--text-muted); font-family: var(--font-mono); margin-bottom: 6px; }
+.cert-scope { font-size: 13.5px; color: var(--text-secondary); }
+.arch-svg { width: 100%; height: auto; display: block; }
+.two-col { display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px; align-items: start; }
+.panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 20px;
+}
+.control-row { margin-bottom: 14px; }
+.control-row:last-child { margin-bottom: 0; }
+.control-top { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+.control-name { color: var(--text-primary); font-weight: 500; }
+.control-stat { color: var(--text-muted); font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.bar-track { height: 7px; background: var(--bg-elevated); border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--accent-primary); border-radius: 999px; }
+.uptime-svg { width: 100%; height: auto; margin: 14px 0 8px; display: block; }
+.uptime-legend { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); font-family: var(--font-mono); }
+.filter-bar { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+.filter-input {
+  flex: 1;
+  min-width: 220px;
+  padding: 9px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 13.5px;
+}
+.table-wrap { overflow-x: auto; border: 1px solid var(--border-subtle); border-radius: 8px; background: var(--bg-surface); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+th {
+  padding: 11px 14px;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-subtle);
+}
+td { padding: 12px 14px; border-bottom: 1px solid var(--border-subtle); color: var(--text-secondary); }
+tr:last-child td { border-bottom: none; }
+.col-strong { color: var(--text-primary); font-weight: 600; }
+.col-mono { font-family: var(--font-mono); font-size: 12px; }
+.faq-list { display: grid; gap: 10px; }
+.faq-item {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 14px 18px;
+}
+.faq-item summary { font-weight: 600; font-size: 14.5px; cursor: pointer; list-style: none; }
+.faq-item p { margin-top: 10px; font-size: 13.5px; color: var(--text-secondary); }
+footer {
+  padding: 32px 0 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+@media (max-width: 820px) {
+  .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+  .cert-grid, .two-col { grid-template-columns: 1fr; }
+  .brand-sub { display: none; }
+}
+@media print {
+  header.topbar, .top-actions, .filter-bar { display: none !important; }
+  body { background: #FFFFFF; color: #111318; }
+  .block, section.hero { padding: 20px 0; break-inside: avoid; }
+  .faq-item { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="container topbar-inner">
+    <div class="brand">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.3 12 22.5C16.6 21.3 20 16.8 20 11.5V5.5L12 2Z" stroke="var(--accent-primary)" stroke-width="1.8"/>
+        <path d="M8.5 12L10.8 14.3L15.5 9.5" stroke="var(--accent-primary)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Meridian Pay</span>
+      <span class="brand-sub">Trust Center</span>
+    </div>
+    <div class="top-actions">
+      <a class="btn" href="#subprocessors">Subprocessors</a>
+      <button class="btn btn-primary" onclick="window.print()">Export Whitepaper PDF</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="status-pill"><span class="status-dot"></span>All Systems Operational · 99.998% Uptime · Q4 2026 · QSA &amp; Big-4 Audited</div>
+    <h1>Trust Center &amp; Regulatory Compliance Ledger</h1>
+    <p class="hero-desc">Comprehensive audit documentation covering Meridian Pay&#x27;s PCI-DSS 4.0 cardholder environment, segregated safeguarding accounts, SOC 1 / SOC 2 Type II financial controls, and real-time ledger integrity.</p>
+    <div class="metrics-grid">
+      <div class="metric-card">
+          <div class="metric-val">99.998%</div>
+          <div class="metric-lbl">90-Day Settlement Uptime</div>
+        </div>
+<div class="metric-card">
+          <div class="metric-val">PCI 4.0</div>
+          <div class="metric-lbl">Level 1 Service Provider</div>
+        </div>
+<div class="metric-card">
+          <div class="metric-val">186 / 186</div>
+          <div class="metric-lbl">Financial Controls Verified</div>
+        </div>
+<div class="metric-card">
+          <div class="metric-val">24 / 7</div>
+          <div class="metric-lbl">SOC &amp; Fraud Operations</div>
+        </div>
+    </div>
+  </section>
+
+  <section class="block" id="compliance">
+    <div class="block-head">
+      <h2>Compliance &amp; Independent Certifications</h2>
+      <span class="block-kicker">01 / Attestations</span>
+    </div>
+    <div class="cert-grid">
+      <article class="cert-card">
+          <div class="cert-head">
+            <span class="cert-name">PCI-DSS v4.0 Level 1</span>
+            <span class="badge-ok">
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Active · RoC Issued
+            </span>
+          </div>
+          <div class="cert-meta">Schellman QSA · Annual Audit · Oct 2026</div>
+          <div class="cert-scope">Tokenization Vault &amp; Settlement API</div>
+        </article>
+<article class="cert-card">
+          <div class="cert-head">
+            <span class="cert-name">SOC 1 Type II</span>
+            <span class="badge-ok">
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Active · Verified
+            </span>
+          </div>
+          <div class="cert-meta">Deloitte &amp; Touche · ICFR Financial Controls</div>
+          <div class="cert-scope">Ledger Reconciliation &amp; Payouts</div>
+        </article>
+<article class="cert-card">
+          <div class="cert-head">
+            <span class="cert-name">SOC 2 Type II</span>
+            <span class="badge-ok">
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Active · Verified
+            </span>
+          </div>
+          <div class="cert-meta">Deloitte &amp; Touche · All 5 Trust Services Criteria</div>
+          <div class="cert-scope">Core API, Webhooks &amp; Dashboard</div>
+        </article>
+<article class="cert-card">
+          <div class="cert-head">
+            <span class="cert-name">ISO/IEC 27001:2022</span>
+            <span class="badge-ok">
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Active · Certified
+            </span>
+          </div>
+          <div class="cert-meta">DNV Business Assurance · Global Payment Rails</div>
+          <div class="cert-scope">ISMS &amp; Cryptographic Key Ops</div>
+        </article>
+    </div>
+  </section>
+
+  <section class="block" id="architecture">
+    <div class="block-head">
+      <h2>Encryption &amp; Data Isolation Architecture</h2>
+      <span class="block-kicker">02 / Data Flow</span>
+    </div>
+    <svg viewBox="0 0 880 148" class="arch-svg" role="img" aria-label="End-to-end encryption and data isolation architecture">
+      <rect x="1" y="1" width="878" height="146" rx="10" fill="var(--bg-surface)" stroke="var(--border-subtle)" stroke-width="1"/>
+      
+            <line x1="204" y1="74" x2="234" y2="74" stroke="var(--accent-primary)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <polygon points="234,70 240,74 234,78" fill="var(--accent-primary)"/>
+            <line x1="424" y1="74" x2="454" y2="74" stroke="var(--accent-primary)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <polygon points="454,70 460,74 454,78" fill="var(--accent-primary)"/>
+            <line x1="644" y1="74" x2="674" y2="74" stroke="var(--accent-primary)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <polygon points="674,70 680,74 674,78" fill="var(--accent-primary)"/>
+      
+        <g transform="translate(20, 32)">
+          <rect width="180" height="84" rx="8" fill="var(--bg-elevated)" stroke="var(--border-strong)" stroke-width="1.2"/>
+          <rect width="180" height="4" rx="2" fill="var(--accent-primary)"/>
+          <text x="14" y="34" fill="var(--text-primary)" font-size="12.5" font-weight="600" font-family="var(--font-sans)">Merchant ERP / API</text>
+          <text x="14" y="56" fill="var(--text-secondary)" font-size="10.5" font-family="var(--font-mono)">TLS 1.3 + HMAC-SHA256</text>
+          <circle cx="162" cy="24" r="4" fill="var(--status-ok)"/>
+        </g>
+        <g transform="translate(240, 32)">
+          <rect width="180" height="84" rx="8" fill="var(--bg-elevated)" stroke="var(--border-strong)" stroke-width="1.2"/>
+          <rect width="180" height="4" rx="2" fill="var(--accent-primary)"/>
+          <text x="14" y="34" fill="var(--text-primary)" font-size="12.5" font-weight="600" font-family="var(--font-sans)">Tokenization Gateway</text>
+          <text x="14" y="56" fill="var(--text-secondary)" font-size="10.5" font-family="var(--font-mono)">Isolated CDE Subnet</text>
+          <circle cx="162" cy="24" r="4" fill="var(--status-ok)"/>
+        </g>
+        <g transform="translate(460, 32)">
+          <rect width="180" height="84" rx="8" fill="var(--bg-elevated)" stroke="var(--border-strong)" stroke-width="1.2"/>
+          <rect width="180" height="4" rx="2" fill="var(--accent-primary)"/>
+          <text x="14" y="34" fill="var(--text-primary)" font-size="12.5" font-weight="600" font-family="var(--font-sans)">Immutable Ledger Core</text>
+          <text x="14" y="56" fill="var(--text-secondary)" font-size="10.5" font-family="var(--font-mono)">Double-Entry + HSM Signing</text>
+          <circle cx="162" cy="24" r="4" fill="var(--status-ok)"/>
+        </g>
+        <g transform="translate(680, 32)">
+          <rect width="180" height="84" rx="8" fill="var(--bg-elevated)" stroke="var(--border-strong)" stroke-width="1.2"/>
+          <rect width="180" height="4" rx="2" fill="var(--accent-primary)"/>
+          <text x="14" y="34" fill="var(--text-primary)" font-size="12.5" font-weight="600" font-family="var(--font-sans)">Tier-1 Bank Rails</text>
+          <text x="14" y="56" fill="var(--text-secondary)" font-size="10.5" font-family="var(--font-mono)">ISO 20022 Encrypted Links</text>
+          <circle cx="162" cy="24" r="4" fill="var(--status-ok)"/>
+        </g>
+    </svg>
+  </section>
+
+  <section class="block" id="controls">
+    <div class="block-head">
+      <h2>Automated Control Coverage &amp; 90-Day Reliability</h2>
+      <span class="block-kicker">03 / Telemetry</span>
+    </div>
+    <div class="two-col">
+      <div class="panel">
+        <div class="control-row">
+          <div class="control-top">
+            <span class="control-name">Cardholder Data Environment (CDE) Segmentation</span>
+            <span class="control-stat">48/48 (100%)</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+        </div>
+<div class="control-row">
+          <div class="control-top">
+            <span class="control-name">HSM Key Management &amp; Envelope Encryption</span>
+            <span class="control-stat">36/36 (100%)</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+        </div>
+<div class="control-row">
+          <div class="control-top">
+            <span class="control-name">Dual-Control Treasury &amp; Ledger Integrity</span>
+            <span class="control-stat">42/42 (100%)</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+        </div>
+<div class="control-row">
+          <div class="control-top">
+            <span class="control-name">SAML 2.0 SSO, Hardware MFA &amp; Audit Trails</span>
+            <span class="control-stat">32/32 (100%)</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+        </div>
+<div class="control-row">
+          <div class="control-top">
+            <span class="control-name">Third-Party Banking &amp; Vendor Risk</span>
+            <span class="control-stat">28/28 (100%)</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="control-top">
+          <span class="control-name">Production API Availability (90 Days)</span>
+          <span class="control-stat">99.998%</span>
+        </div>
+        <svg viewBox="0 0 717 24" class="uptime-svg" role="img" aria-label="90-day uptime history">
+      <rect x="0" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="8" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="16" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="24" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="32" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="40" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="48" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="56" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="64" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="72" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="80" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="88" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="96" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="104" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="112" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="120" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="128" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="136" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="144" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="152" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="160" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="168" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="176" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="184" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="192" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="200" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="208" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="216" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="224" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="232" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="240" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="248" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="256" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="264" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="272" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="280" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="288" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="296" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="304" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="312" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="320" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="328" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="336" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="344" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="352" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="360" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="368" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="376" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="384" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="392" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="400" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="408" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="416" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="424" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="432" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="440" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="448" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="456" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="464" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="472" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="480" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="488" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="496" y="0" width="5" height="24" rx="1.5" fill="var(--status-warn)" opacity="0.85"/><rect x="504" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="512" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="520" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="528" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="536" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="544" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="552" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="560" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="568" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="576" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="584" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="592" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="600" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="608" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="616" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="624" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="632" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="640" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="648" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="656" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="664" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="672" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="680" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="688" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="696" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="704" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/><rect x="712" y="0" width="5" height="24" rx="1.5" fill="var(--status-ok)" opacity="0.92"/>
+    </svg>
+        <div class="uptime-legend">
+          <span>90 days ago</span>
+          <span>1 scheduled maintenance (4 min)</span>
+          <span>Today</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="subprocessors">
+    <div class="block-head">
+      <h2>Authorized Subprocessor Directory</h2>
+      <span class="block-kicker">04 / Supply Chain</span>
+    </div>
+    <div class="filter-bar">
+      <input type="search" id="subpSearch" class="filter-input" placeholder="Filter subprocessors by vendor, purpose, or region (e.g. EU, KMS, AWS)..." aria-label="Filter subprocessors">
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Vendor</th>
+            <th>Purpose</th>
+            <th>Data Processed</th>
+            <th>Hosting Region</th>
+            <th>Compliance / Transfer</th>
+          </tr>
+        </thead>
+        <tbody id="subpBody">
+          <tr data-region="us-central, eu-west (belgium)">
+          <td class="col-strong">Google Cloud Platform</td>
+          <td>Primary Settlement Infrastructure</td>
+          <td>Encrypted ledger &amp; tokenized records</td>
+          <td class="col-mono">US-Central, EU-West (Belgium)</td>
+          <td class="col-mono">PCI-DSS 4.0 / SOC 2 II / ISO 27001</td>
+        </tr>
+<tr data-region="eu-west, us-east">
+          <td class="col-strong">Thales Cloud HSM</td>
+          <td>Hardware Cryptographic Signing</td>
+          <td>Cryptographic key material only</td>
+          <td class="col-mono">EU-West, US-East</td>
+          <td class="col-mono">FIPS 140-3 Level 3</td>
+        </tr>
+<tr data-region="eu-central (frankfurt)">
+          <td class="col-strong">Snowflake Inc.</td>
+          <td>Regulatory Reporting Warehouse</td>
+          <td>Pseudonymized settlement aggregates</td>
+          <td class="col-mono">EU-Central (Frankfurt)</td>
+          <td class="col-mono">SOC 2 II / ISO 27001 / SCCs</td>
+        </tr>
+<tr data-region="eu (germany)">
+          <td class="col-strong">Sumsub Ltd.</td>
+          <td>KYB / AML Entity Verification</td>
+          <td>Corporate registry &amp; UBO documents</td>
+          <td class="col-mono">EU (Germany)</td>
+          <td class="col-mono">ISO 27001 / GDPR Compliant</td>
+        </tr>
+<tr data-region="united states">
+          <td class="col-strong">PagerDuty, Inc.</td>
+          <td>On-Call Incident Orchestration</td>
+          <td>Operational alert metadata</td>
+          <td class="col-mono">United States</td>
+          <td class="col-mono">SOC 2 II / ISO 27001</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="block-head">
+      <h2>Enterprise Security Questionnaire (SIG Lite / CAIQ) &amp; Disclosure</h2>
+      <span class="block-kicker">05 / Due Diligence</span>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item">
+          <summary>How does Meridian Pay segregate customer funds and ledger records?</summary>
+          <p>All merchant settlement balances are held in ring-fenced safeguarding accounts at Tier-1 regulated banking partners. Every API mutation is recorded in an append-only, cryptographically chained double-entry ledger.</p>
+        </details>
+<details class="faq-item">
+          <summary>Are webhook payloads and API requests cryptographically verified?</summary>
+          <p>Yes. Every inbound API call supports mTLS and scoped OAuth 2.0 tokens, while outbound settlement webhooks are signed with rotating HMAC-SHA256 secrets and timestamp replay protection.</p>
+        </details>
+<details class="faq-item">
+          <summary>How quickly do you notify enterprise clients of a security incident?</summary>
+          <p>Under our Enterprise DPA and PCI-DSS incident response plan, confirmed security events impacting customer data trigger formal notification within 24 hours, with hourly status updates until resolution.</p>
+        </details>
+<details class="faq-item">
+          <summary>Can we request your full SOC 1/2 Type II report and PCI-DSS AoC?</summary>
+          <p>Yes. Enterprise prospects and auditors can request the current Attestation of Compliance (AoC), SOC 1/2 Type II reports, and completed SIG Lite questionnaire by emailing security@meridianpay.example.com.</p>
+        </details>
+    </div>
+  </section>
+</main>
+
+<footer class="container">
+  <span>Meridian Pay Security &amp; Trust · trust.meridianpay.example.com</span>
+  <span>Vulnerability Disclosure &amp; Report Requests: security@meridianpay.example.com</span>
+</footer>
+
+<script>
+(function() {
+  var input = document.getElementById('subpSearch');
+  var rows = document.querySelectorAll('#subpBody tr');
+  if (!input) return;
+  input.addEventListener('input', function() {
+    var q = input.value.trim().toLowerCase();
+    rows.forEach(function(tr) {
+      tr.style.display = tr.textContent.toLowerCase().indexOf(q) !== -1 ? '' : 'none';
+    });
+  });
+})();
+</script>
+</body>
+</html>

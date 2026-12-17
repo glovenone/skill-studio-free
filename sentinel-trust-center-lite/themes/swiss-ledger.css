@@ -1,0 +1,18 @@
+/* Sentinel Trust Center — Theme 2: Swiss Ledger (Editorial White / FinTech & SaaS) */
+:root {
+  --bg-page: #FAF9F6;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #F3F1EC;
+  --border-subtle: #E4E1D8;
+  --border-strong: #C9C4B6;
+  --text-primary: #111318;
+  --text-secondary: #4A5160;
+  --text-muted: #767E8F;
+  --accent-primary: #1D4ED8;
+  --accent-soft: rgba(29, 78, 216, 0.08);
+  --accent-secondary: #0F766E;
+  --status-ok: #0F766E;
+  --status-warn: #B45309;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+}

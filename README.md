@@ -31,6 +31,10 @@
 
 ![Atelier Drop Page Lite — Gallery Ivory Launch & Comparison Microsite](./assets/atelier-drop-page-preview.png)
 
+### 5. `sentinel-trust-center-lite` — Swiss Ledger (Enterprise Trust Center & Security Whitepaper)
+
+![Sentinel Trust Center Lite — Swiss Ledger Compliance & Security Whitepaper](./assets/sentinel-trust-center-preview.png)
+
 ---
 
 ## Included Free Skills (MIT Open Source)
@@ -41,6 +45,7 @@
 | [`chronicle-release-hub-lite/`](./chronicle-release-hub-lite/) | Interactive Dark Engineering Changelogs with tag filters, copyable CLI & SVG telemetry | `obsidian-telemetry` (Matte Dark) | Product Engineering Changelog | `scripts/verify-chronicle.mjs` |
 | [`briefing-audit-report-lite/`](./briefing-audit-report-lite/) | Management Consulting Client Audits & QBRs with inline SVG gauge, radar, trend & 2x2 matrix | `editorial-slate` (Warm Alabaster) | Client Health Check / QBR | `scripts/validate_report.py` |
 | [`atelier-drop-page-lite/`](./atelier-drop-page-lite/) | High-Converting Product Launch Drop & Competitor Comparison Microsites with inline SVG benchmarks & TCO calculator | `gallery-ivory` (Warm Alabaster) | Product Launch / `/vs-competitor` | `scripts/validate_drop.py` |
+| [`sentinel-trust-center-lite/`](./sentinel-trust-center-lite/) | Enterprise Security Whitepapers & Trust Center Microsites (SOC 2 / ISO 27001 / GDPR / PCI-DSS) with inline SVG architecture & subprocessor filter | `swiss-ledger` (Editorial White) | Enterprise Security / Trust Center | `scripts/audit_trust_center.py` |
 
 ---
 
