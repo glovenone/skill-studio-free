@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vortex Pay API — API Reference (v2026.12)</title>
+<style>
+/* Codex API Reference — Theme 1: Editorial Ink (Warm Paper + Graphite Code Rail) */
+:root {
+  --bg-canvas: #faf9f6;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f2f0ea;
+  --bg-code: #16181d;
+  --bg-code-header: #1e2128;
+  --border-hairline: #e4e1d8;
+  --border-code: #2b303b;
+  --text-primary: #141413;
+  --text-secondary: #4a4945;
+  --text-muted: #76746e;
+  --text-code: #e6eaf2;
+  --accent-primary: #1d4ed8;
+  --accent-soft: #eff4ff;
+  --method-get: #0f766e;
+  --method-get-bg: #f0fdfa;
+  --method-post: #1d4ed8;
+  --method-post-bg: #eff6ff;
+  --method-put: #b45309;
+  --method-put-bg: #fffbeb;
+  --method-delete: #b91c1c;
+  --method-delete-bg: #fef2f2;
+  --status-ok: #15803d;
+  --status-warn: #b45309;
+  --status-err: #b91c1c;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Iowan Old Style", "Georgia", "Times New Roman", serif;
+  --font-mono: "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 56px; padding: 0 24px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-hairline);
+}
+.brand-wrap { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; letter-spacing: -0.01em; }
+.version-pill {
+  font-family: var(--font-mono); font-size: 11px; padding: 2px 8px;
+  border-radius: 999px; background: var(--accent-soft); color: var(--accent-primary);
+  border: 1px solid var(--border-hairline);
+}
+.topbar-right { display: flex; align-items: center; gap: 14px; }
+.base-url {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 12px; color: var(--text-secondary);
+  background: var(--bg-subtle); padding: 4px 10px; border-radius: 6px;
+  border: 1px solid var(--border-hairline);
+}
+.status-live {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; color: var(--status-ok); font-weight: 500;
+}
+.status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--status-ok); }
+.layout {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr) 460px;
+  min-height: calc(100vh - 56px);
+}
+.sidebar {
+  border-right: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  padding: 20px 14px;
+}
+.nav-group { margin-bottom: 20px; }
+.nav-group-title {
+  font-size: 11px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--text-muted);
+  padding: 0 10px 8px;
+}
+.nav-link {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 10px; border-radius: 6px;
+  color: var(--text-secondary); text-decoration: none; font-size: 13px;
+  margin-bottom: 2px;
+}
+.nav-link:hover { background: var(--bg-subtle); color: var(--text-primary); }
+.nav-link.active { background: var(--accent-soft); color: var(--accent-primary); font-weight: 600; }
+.badge-mini {
+  font-family: var(--font-mono); font-size: 9px; font-weight: 700;
+  padding: 1px 5px; border-radius: 4px; letter-spacing: 0.03em;
+}
+.m-get { color: var(--method-get); background: var(--method-get-bg); }
+.m-post { color: var(--method-post); background: var(--method-post-bg); }
+.m-put { color: var(--method-put); background: var(--method-put-bg); }
+.m-delete { color: var(--method-delete); background: var(--method-delete-bg); }
+
+.main { padding: 28px 36px 48px; max-width: 780px; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 11px; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--accent-primary); margin-bottom: 6px;
+}
+h1 {
+  font-family: var(--font-serif); font-size: 28px; line-height: 1.22;
+  letter-spacing: -0.02em; margin-bottom: 10px;
+}
+.lead { color: var(--text-secondary); font-size: 14.5px; margin-bottom: 20px; }
+.endpoint-bar {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px; border-radius: 8px;
+  background: var(--bg-surface); border: 1px solid var(--border-hairline);
+  margin-bottom: 24px; font-family: var(--font-mono); font-size: 13px;
+}
+.method-pill {
+  font-weight: 700; font-size: 11px; padding: 3px 8px; border-radius: 5px;
+}
+.section-title {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 15px; font-weight: 600; margin: 26px 0 12px;
+  padding-bottom: 8px; border-bottom: 1px solid var(--border-hairline);
+}
+.diagram-card {
+  background: var(--bg-surface); border: 1px solid var(--border-hairline);
+  border-radius: 10px; padding: 16px; margin-bottom: 22px;
+}
+.diagram-caption { font-size: 12px; color: var(--text-muted); margin-top: 8px; }
+table {
+  width: 100%; border-collapse: collapse; background: var(--bg-surface);
+  border: 1px solid var(--border-hairline); border-radius: 8px; overflow: hidden;
+  font-size: 13px; margin-bottom: 20px;
+}
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border-hairline); vertical-align: top; }
+th { background: var(--bg-subtle); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); font-weight: 600; }
+tr:last-child td { border-bottom: none; }
+code { font-family: var(--font-mono); font-size: 12px; }
+.param-name { font-weight: 600; color: var(--text-primary); display: block; margin-bottom: 3px; }
+.req-pill { font-size: 10px; color: var(--status-err); font-weight: 600; text-transform: uppercase; }
+.opt-pill { font-size: 10px; color: var(--text-muted); text-transform: uppercase; }
+.type-tag { color: var(--accent-primary); background: var(--accent-soft); padding: 2px 6px; border-radius: 4px; }
+.status-pill { font-family: var(--font-mono); font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 4px; }
+.s-ok { color: var(--status-ok); background: var(--method-get-bg); }
+.s-warn { color: var(--status-warn); background: var(--method-put-bg); }
+.s-err { color: var(--status-err); background: var(--method-delete-bg); }
+
+.code-rail {
+  background: var(--bg-code); color: var(--text-code);
+  border-left: 1px solid var(--border-code);
+  padding: 20px; display: flex; flex-direction: column; gap: 18px;
+}
+.code-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-code);
+  border-radius: 10px; overflow: hidden;
+}
+.code-header {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--bg-code-header); padding: 8px 12px;
+  border-bottom: 1px solid var(--border-code);
+}
+.tab-row { display: flex; gap: 4px; flex-wrap: wrap; }
+.code-tab, .status-tab {
+  background: transparent; border: none; color: #94a3b8;
+  font-family: var(--font-mono); font-size: 11px; padding: 4px 8px;
+  border-radius: 5px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+}
+.code-tab.active, .status-tab.active { background: rgba(255, 255, 255, 0.1); color: #ffffff; font-weight: 600; }
+.copy-btn {
+  background: transparent; border: 1px solid var(--border-code); color: #cbd5e1;
+  font-size: 11px; padding: 3px 8px; border-radius: 5px; cursor: pointer;
+}
+.code-body {
+  display: none; padding: 14px; font-family: var(--font-mono);
+  font-size: 11.5px; line-height: 1.55; overflow-x: hidden; white-space: pre-wrap; word-break: break-word;
+}
+.code-body.active { display: block; }
+.dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+.d-ok { background: #34d399; }
+.d-warn { background: #fbbf24; }
+.d-err { background: #f87171; }
+
+@media (max-width: 1100px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+}
+@media print {
+  .topbar, .sidebar, .copy-btn { display: none !important; }
+  .layout { display: block; }
+  .code-rail { background: #ffffff; color: #111111; border: 1px solid #cccccc; }
+}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+        <path d="M8 9l3 3-3 3"></path>
+        <line x1="13" y1="15" x2="16" y2="15"></line>
+      </svg>
+      <span>Vortex Pay API</span>
+      <span class="version-pill">v2026.12</span>
+    </div>
+    <div class="topbar-right">
+      <div class="base-url">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+        <span>https://api.vortexpay.io/v2</span>
+      </div>
+      <div class="status-live"><span class="status-dot"></span><span>99.995% Operational</span></div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" aria-label="API Navigation">
+      
+      <div class="nav-group">
+        <div class="nav-group-title">Getting Started</div>
+        
+          <a class="nav-link" href="#architecture">
+            
+            <span>Auth & Signing Flow</span>
+          </a>
+          <a class="nav-link" href="#rate-limits">
+            
+            <span>Rate Limits & Quotas</span>
+          </a>
+          <a class="nav-link" href="#errors">
+            
+            <span>Error Dictionary</span>
+          </a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-title">Payment Intents</div>
+        
+          <a class="nav-link active" href="#parameters">
+            <span class="badge-mini m-post">POST</span>
+            <span>Create Payment Intent</span>
+          </a>
+          <a class="nav-link" href="#parameters">
+            <span class="badge-mini m-get">GET</span>
+            <span>Retrieve Intent</span>
+          </a>
+          <a class="nav-link" href="#parameters">
+            <span class="badge-mini m-post">POST</span>
+            <span>Capture Funds</span>
+          </a>
+          <a class="nav-link" href="#parameters">
+            <span class="badge-mini m-delete">DELETE</span>
+            <span>Cancel Intent</span>
+          </a>
+      </div>
+    </nav>
+
+    <main class="main">
+      <div class="eyebrow">Core Payments · Idempotent Settlement</div>
+      <h1>Create a Payment Intent</h1>
+      <p class="lead">Initializes a multi-currency settlement intent with automatic 3DS2 risk routing, deterministic idempotency keys, and instant HMAC-SHA256 webhook confirmation.</p>
+
+      <div class="endpoint-bar">
+        <span class="method-pill m-post">POST</span>
+        <span>/v2/payment_intents</span>
+      </div>
+
+      <h2 class="section-title" id="architecture">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+        <span>Bearer Auth & Idempotent Settlement Lifecycle</span>
+      </h2>
+      <div class="diagram-card">
+        <svg viewBox="0 0 680 120" width="100%" height="120" role="img" aria-label="Payment settlement flow">
+      <rect x="10" y="26" width="136" height="62" rx="8" fill="#EFF4FF" stroke="#1D4ED8" stroke-width="1.5"/>
+      <text x="78" y="53" text-anchor="middle" font-size="12" font-weight="600" fill="#141413">Merchant Server</text>
+      <text x="78" y="71" text-anchor="middle" font-size="10" fill="#4A4945">Bearer + Idempotency</text>
+      <line x1="146" y1="57" x2="226" y2="57" stroke="#1D4ED8" stroke-width="1.5"/>
+      <polygon points="226,53 234,57 226,61" fill="#1D4ED8"/>
+      <rect x="236" y="26" width="176" height="62" rx="8" fill="#FAF9F6" stroke="#141413" stroke-width="1.5"/>
+      <text x="324" y="53" text-anchor="middle" font-size="12" font-weight="600" fill="#141413">Vortex Risk &amp; Ledger</text>
+      <text x="324" y="71" text-anchor="middle" font-size="10" fill="#4A4945">3DS2 Check + FX Lock</text>
+      <line x1="412" y1="57" x2="492" y2="57" stroke="#0F766E" stroke-width="1.5"/>
+      <polygon points="492,53 500,57 492,61" fill="#0F766E"/>
+      <rect x="502" y="26" width="166" height="62" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.5"/>
+      <text x="585" y="53" text-anchor="middle" font-size="12" font-weight="600" fill="#141413">Webhook Delivery</text>
+      <text x="585" y="71" text-anchor="middle" font-size="10" fill="#0F766E">HMAC-SHA256 Signed</text>
+    </svg>
+        <div class="diagram-caption">Figure 1. Requests signed with Idempotency-Key guarantee exactly-once ledger posting across retries.</div>
+      </div>
+
+      <h2 class="section-title" id="parameters">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+        <span>Request Body Parameters</span>
+      </h2>
+      <table>
+        <thead><tr><th style="width:28%">Parameter</th><th style="width:18%">Type</th><th>Description</th></tr></thead>
+        <tbody>
+      <tr>
+        <td><code class="param-name">amount</code><span class="req-pill">required</span></td>
+        <td><code class="type-tag">integer</code></td>
+        <td>Positive integer in minor currency units (e.g., 4900 for $49.00 USD).</td>
+      </tr>
+      <tr>
+        <td><code class="param-name">currency</code><span class="req-pill">required</span></td>
+        <td><code class="type-tag">string</code></td>
+        <td>Three-letter ISO 4217 currency code in lowercase (usd, eur, sgd, jpy).</td>
+      </tr>
+      <tr>
+        <td><code class="param-name">capture_method</code><span class="opt-pill">optional</span></td>
+        <td><code class="type-tag">enum</code></td>
+        <td>Controls fund capture timing: automatic (default) or manual.</td>
+      </tr>
+      <tr>
+        <td><code class="param-name">metadata</code><span class="opt-pill">optional</span></td>
+        <td><code class="type-tag">object</code></td>
+        <td>Up to 20 key-value pairs for internal order reconciliation.</td>
+      </tr></tbody>
+      </table>
+
+      <h2 class="section-title" id="rate-limits">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        <span>Rate Limits &amp; Quotas</span>
+      </h2>
+      <table>
+        <thead><tr><th>Tier</th><th>Sustained</th><th>Burst</th><th>SLA &amp; Retry Policy</th></tr></thead>
+        <tbody>
+      <tr>
+        <td><strong>Sandbox</strong></td>
+        <td><code>120 req/min</code></td>
+        <td><code>25 req/sec</code></td>
+        <td>Best effort; Retry-After header included</td>
+      </tr>
+      <tr>
+        <td><strong>Growth</strong></td>
+        <td><code>3,000 req/min</code></td>
+        <td><code>150 req/sec</code></td>
+        <td>99.95% SLA; exponential backoff</td>
+      </tr>
+      <tr>
+        <td><strong>Enterprise</strong></td>
+        <td><code>25,000 req/min</code></td>
+        <td><code>1,000 req/sec</code></td>
+        <td>99.995% SLA; dedicated edge pool</td>
+      </tr></tbody>
+      </table>
+
+      <h2 class="section-title" id="errors">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        <span>Error Code Dictionary</span>
+      </h2>
+      <table>
+        <thead><tr><th style="width:14%">HTTP</th><th style="width:32%">Error Code</th><th>Remediation</th></tr></thead>
+        <tbody>
+      <tr>
+        <td><span class="status-pill s-warn">400</span></td>
+        <td><code>invalid_currency_minor_unit</code></td>
+        <td>Verify zero-decimal currencies (jpy, krw) are not multiplied by 100.</td>
+      </tr>
+      <tr>
+        <td><span class="status-pill s-err">401</span></td>
+        <td><code>expired_bearer_token</code></td>
+        <td>Rotate secret key in Dashboard and pass Authorization: Bearer sk_live_...</td>
+      </tr>
+      <tr>
+        <td><span class="status-pill s-warn">429</span></td>
+        <td><code>rate_limit_exceeded</code></td>
+        <td>Honor the Retry-After response header and reuse Idempotency-Key.</td>
+      </tr></tbody>
+      </table>
+    </main>
+
+    <aside class="code-rail" aria-label="Interactive Code and Response Panel">
+      <div class="code-card">
+        <div class="code-header">
+          <div class="tab-row"><button class="code-tab active" data-lang="curl">cURL</button><button class="code-tab" data-lang="ts">TypeScript</button><button class="code-tab" data-lang="python">Python</button></div>
+          <button class="copy-btn" type="button" data-copy="request">Copy</button>
+        </div>
+        <pre class="code-body active" data-lang-panel="curl"><code>curl -X POST https://api.vortexpay.io/v2/payment_intents \
+  -H "Authorization: Bearer sk_live_94f8a2c1" \
+  -H "Idempotency-Key: ord_20261218_0042" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "amount": 4900,
+    "currency": "usd",
+    "capture_method": "automatic",
+    "metadata": { "order_id": "ORD-88412" }
+  }'</code></pre><pre class="code-body" data-lang-panel="ts"><code>import { VortexPay } from '@vortexpay/sdk';
+
+const vortex = new VortexPay(process.env.VORTEX_API_KEY!);
+
+const intent = await vortex.paymentIntents.create({
+  amount: 4900,
+  currency: 'usd',
+  captureMethod: 'automatic',
+  metadata: { orderId: 'ORD-88412' },
+}, { idempotencyKey: 'ord_20261218_0042' });</code></pre><pre class="code-body" data-lang-panel="python"><code>from vortexpay import VortexClient
+
+client = VortexClient(api_key="sk_live_94f8a2c1")
+intent = client.payment_intents.create(
+    amount=4900,
+    currency="usd",
+    capture_method="automatic",
+    idempotency_key="ord_20261218_0042",
+)</code></pre>
+      </div>
+
+      <div class="code-card">
+        <div class="code-header">
+          <div class="tab-row"><button class="status-tab active" data-status="200"><span class="dot d-ok"></span>200 OK</button><button class="status-tab" data-status="400"><span class="dot d-warn"></span>400 Bad Request</button><button class="status-tab" data-status="429"><span class="dot d-err"></span>429 Rate Limited</button></div>
+          <button class="copy-btn" type="button" data-copy="response">Copy</button>
+        </div>
+        <pre class="code-body active" data-status-panel="200"><code>{
+  "id": "pi_01JG8X4M9K2Q",
+  "object": "payment_intent",
+  "amount": 4900,
+  "currency": "usd",
+  "status": "requires_confirmation",
+  "client_secret": "pi_01JG8X4M9K2Q_secret_9a8f",
+  "created": 1766016000
+}</code></pre><pre class="code-body" data-status-panel="400"><code>{
+  "error": {
+    "code": "invalid_currency_minor_unit",
+    "param": "amount",
+    "message": "Amount must be a positive integer &gt;= 50 for USD."
+  }
+}</code></pre><pre class="code-body" data-status-panel="429"><code>{
+  "error": {
+    "code": "rate_limit_exceeded",
+    "retry_after_ms": 1200,
+    "message": "Burst threshold exceeded for key sk_live_***c1."
+  }
+}</code></pre>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    document.querySelectorAll('[data-lang]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const lang = btn.getAttribute('data-lang');
+        document.querySelectorAll('[data-lang]').forEach((b) => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('[data-lang-panel]').forEach((p) => p.classList.toggle('active', p.getAttribute('data-lang-panel') === lang));
+      });
+    });
+    document.querySelectorAll('[data-status]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const st = btn.getAttribute('data-status');
+        document.querySelectorAll('[data-status]').forEach((b) => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('[data-status-panel]').forEach((p) => p.classList.toggle('active', p.getAttribute('data-status-panel') === st));
+      });
+    });
+    document.querySelectorAll('[data-copy]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.code-card');
+        const active = card.querySelector('.code-body.active');
+        if (active && navigator.clipboard) {
+          navigator.clipboard.writeText(active.textContent || '');
+          btn.textContent = 'Copied';
+          setTimeout(() => (btn.textContent = 'Copy'), 1200);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

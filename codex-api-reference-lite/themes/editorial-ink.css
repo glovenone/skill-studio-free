@@ -1,0 +1,30 @@
+/* Codex API Reference — Theme 1: Editorial Ink (Warm Paper + Graphite Code Rail) */
+:root {
+  --bg-canvas: #faf9f6;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f2f0ea;
+  --bg-code: #16181d;
+  --bg-code-header: #1e2128;
+  --border-hairline: #e4e1d8;
+  --border-code: #2b303b;
+  --text-primary: #141413;
+  --text-secondary: #4a4945;
+  --text-muted: #76746e;
+  --text-code: #e6eaf2;
+  --accent-primary: #1d4ed8;
+  --accent-soft: #eff4ff;
+  --method-get: #0f766e;
+  --method-get-bg: #f0fdfa;
+  --method-post: #1d4ed8;
+  --method-post-bg: #eff6ff;
+  --method-put: #b45309;
+  --method-put-bg: #fffbeb;
+  --method-delete: #b91c1c;
+  --method-delete-bg: #fef2f2;
+  --status-ok: #15803d;
+  --status-warn: #b45309;
+  --status-err: #b91c1c;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Iowan Old Style", "Georgia", "Times New Roman", serif;
+  --font-mono: "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
