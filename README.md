@@ -35,17 +35,27 @@
 
 ![Sentinel Trust Center Lite — Swiss Ledger Compliance & Security Whitepaper](./assets/sentinel-trust-center-preview.png)
 
+### 6. `ledger-pricing-studio-lite` — Editorial Ivory (Interactive SaaS Pricing & ROI Calculator)
+
+![Ledger Pricing Studio Lite — Interactive SaaS Pricing & ROI Calculator](./assets/ledger-pricing-studio-preview.png)
+
+### 7. `codex-api-reference-lite` — Swiss Editorial (Interactive API / SDK Developer Portal)
+
+![Codex API Reference Lite — Interactive API & SDK Developer Portal](./assets/codex-api-reference-preview.png)
+
 ---
 
-## Included Free Skills (MIT Open Source)
+## Included Free Skills (All 7 Packs · MIT Open Source)
 
 | Skill Folder | What It Builds | Included Theme | Core Scenario | Automated Linter |
 | :--- | :--- | :--- | :--- | :--- |
 | [`folio-pitch-deck-lite/`](./folio-pitch-deck-lite/) | 16:9 Swiss Editorial Pitch Decks with inline SVG growth charts, speaker notes & PDF print | `ivory-monograph` (Warm Light) | Seed / Series A Investor Pitch | `scripts/verify-deck.mjs` |
 | [`chronicle-release-hub-lite/`](./chronicle-release-hub-lite/) | Interactive Dark Engineering Changelogs with tag filters, copyable CLI & SVG telemetry | `obsidian-telemetry` (Matte Dark) | Product Engineering Changelog | `scripts/verify-chronicle.mjs` |
+| [`ledger-pricing-studio-lite/`](./ledger-pricing-studio-lite/) | Interactive SaaS Pricing Pages & Live ROI Calculators with billing toggles & SVG payback charts | `editorial-ivory` (Warm Light) | SaaS Pricing / ROI Calculator | `scripts/verify-pricing.mjs` |
 | [`briefing-audit-report-lite/`](./briefing-audit-report-lite/) | Management Consulting Client Audits & QBRs with inline SVG gauge, radar, trend & 2x2 matrix | `editorial-slate` (Warm Alabaster) | Client Health Check / QBR | `scripts/validate_report.py` |
 | [`atelier-drop-page-lite/`](./atelier-drop-page-lite/) | High-Converting Product Launch Drop & Competitor Comparison Microsites with inline SVG benchmarks & TCO calculator | `gallery-ivory` (Warm Alabaster) | Product Launch / `/vs-competitor` | `scripts/validate_drop.py` |
 | [`sentinel-trust-center-lite/`](./sentinel-trust-center-lite/) | Enterprise Security Whitepapers & Trust Center Microsites (SOC 2 / ISO 27001 / GDPR / PCI-DSS) with inline SVG architecture & subprocessor filter | `swiss-ledger` (Editorial White) | Enterprise Security / Trust Center | `scripts/audit_trust_center.py` |
+| [`codex-api-reference-lite/`](./codex-api-reference-lite/) | Editorial API/SDK Developer Portals with multi-language code tabs, interactive schema explorer & inline SVG latency telemetry | `editorial-paper` (Warm Paper) | API Docs / Developer Portal | `scripts/verify-docs.mjs` |
 
 ---
 

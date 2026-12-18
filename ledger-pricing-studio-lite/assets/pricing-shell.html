@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en" data-theme="foundry-paper">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ledger Pricing Studio — Starter Shell</title>
+  <style>
+    :root[data-theme="foundry-paper"] {
+      --bg-canvas: #F6F3EC;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EFECE3;
+      --bg-elevated: #FAF8F3;
+      --bg-accent-soft: #E5F0EB;
+      --bg-highlight-soft: #F7EFE0;
+      --ink-primary: #151513;
+      --ink-secondary: #484640;
+      --ink-muted: #6E6A60;
+      --ink-inverse: #FAF8F3;
+      --border-hairline: #DED8CA;
+      --border-strong: #B8B09E;
+      --accent-primary: #185A44;
+      --accent-primary-hover: #124635;
+      --accent-secondary: #A87424;
+      --accent-positive: #1A6B4A;
+      --accent-negative: #B83B28;
+      --chart-1: #185A44;
+      --chart-2: #A87424;
+      --chart-3: #3D5A80;
+      --chart-4: #8B8372;
+      --font-display: "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --shadow-card: 0 1px 2px rgba(21, 21, 19, 0.04), 0 8px 24px rgba(21, 21, 19, 0.04);
+      --shadow-featured: 0 2px 6px rgba(24, 90, 68, 0.08), 0 16px 36px rgba(21, 21, 19, 0.08);
+    }
+
+    :root[data-theme="obsidian-ledger"] {
+      --bg-canvas: #0C1014;
+      --bg-surface: #131920;
+      --bg-subtle: #1A222C;
+      --bg-elevated: #1E2733;
+      --bg-accent-soft: rgba(229, 154, 43, 0.14);
+      --bg-highlight-soft: rgba(46, 196, 134, 0.12);
+      --ink-primary: #F1F4F8;
+      --ink-secondary: #B4C0CE;
+      --ink-muted: #7F8E9F;
+      --ink-inverse: #0C1014;
+      --border-hairline: #232D3A;
+      --border-strong: #374659;
+      --accent-primary: #E59A2B;
+      --accent-primary-hover: #F0AA40;
+      --accent-secondary: #5BA4E5;
+      --accent-positive: #2EC486;
+      --accent-negative: #E85D4A;
+      --chart-1: #E59A2B;
+      --chart-2: #2EC486;
+      --chart-3: #5BA4E5;
+      --chart-4: #6D7E92;
+      --font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 10px;
+      --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 10px 28px rgba(0, 0, 0, 0.35);
+      --shadow-featured: 0 0 0 1px rgba(229, 154, 43, 0.45), 0 16px 40px rgba(0, 0, 0, 0.48);
+    }
+
+    :root[data-theme="swiss-cobalt"] {
+      --bg-canvas: #F4F6F9;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EAEFF5;
+      --bg-elevated: #FAFBFD;
+      --bg-accent-soft: #E8EEFC;
+      --bg-highlight-soft: #FDEEEB;
+      --ink-primary: #101828;
+      --ink-secondary: #3C475C;
+      --ink-muted: #667289;
+      --ink-inverse: #FFFFFF;
+      --border-hairline: #D8E0EB;
+      --border-strong: #A9B7CC;
+      --accent-primary: #1749C9;
+      --accent-primary-hover: #123AA3;
+      --accent-secondary: #D43E24;
+      --accent-positive: #0F7B55;
+      --accent-negative: #C83724;
+      --chart-1: #1749C9;
+      --chart-2: #0F7B55;
+      --chart-3: #D43E24;
+      --chart-4: #8A97AC;
+      --font-display: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+      --radius-sm: 2px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+      --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04), 0 6px 20px rgba(16, 24, 40, 0.04);
+      --shadow-featured: 0 2px 6px rgba(23, 73, 201, 0.1), 0 16px 32px rgba(16, 24, 40, 0.07);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .num, .price-figure, .kpi-val, td, output, svg text.num {
+      font-variant-numeric: tabular-nums;
+    }
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink-primary);
+      text-decoration: none;
+    }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.2vw, 2.75rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin: 12px 0 14px;
+    }
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2vw, 1.7rem);
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      margin: 0 0 10px;
+    }
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 24px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-primary);
+      cursor: pointer;
+    }
+    button:focus-visible, input:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 2px;
+    }
+    @media (max-width: 960px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .wrap { padding: 0 20px; }
+    }
+    @media print {
+      body { background: #FFFFFF; color: #111111; }
+      .no-print { display: none !important; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="#">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.75"/>
+          <path d="M7 15.5V8.5M12 15.5V10.5M17 15.5V6.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+        </svg>
+        <span>Brand Ledger</span>
+      </a>
+      <button type="button" class="no-print" onclick="window.print()" style="display:inline-flex;align-items:center;gap:6px;">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M4.5 6V2.5H11.5V6M4.5 11.5H3A1.5 1.5 0 0 1 1.5 10V7.5A1.5 1.5 0 0 1 3 6H13A1.5 1.5 0 0 1 14.5 7.5V10A1.5 1.5 0 0 1 13 11.5H11.5M4.5 9.5H11.5V13.5H4.5V9.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+        </svg>
+        <span>Print Quote</span>
+      </button>
+    </header>
+
+    <main style="padding: 40px 0 64px;">
+      <div class="eyebrow">PRICING &amp; ROI LEDGER</div>
+      <h1>Replace this headline with concrete value framing</h1>
+      <p style="color: var(--ink-secondary); max-width: 640px;">
+        Wire your pricing tiers, interactive calculator controls, live inline SVG chart, and comparison matrix inside this shell.
+      </p>
+
+      <section class="grid-2" style="margin-top: 32px;" data-calc="starter">
+        <div class="card">
+          <label for="seats">Active Seats: <output id="seats-out" class="num">25</output></label>
+          <input id="seats" type="range" min="5" max="200" value="25" />
+        </div>
+        <div class="card">
+          <div class="eyebrow">ESTIMATED MONTHLY TOTAL</div>
+          <div id="total-out" class="price-figure" style="font-size: 2rem; font-weight: 700; margin-top: 8px;">$1,225</div>
+          <svg id="starter-chart" viewBox="0 0 400 44" width="100%" height="44" role="img" aria-label="Monthly budget bar" style="margin-top: 16px;">
+            <rect x="0" y="12" width="400" height="16" rx="4" fill="var(--bg-subtle)"/>
+            <rect id="bar-fill" x="0" y="12" width="50" height="16" rx="4" fill="var(--chart-1)"/>
+          </svg>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>
+    const seatsInput = document.getElementById('seats');
+    const seatsOut = document.getElementById('seats-out');
+    const totalOut = document.getElementById('total-out');
+    const barFill = document.getElementById('bar-fill');
+    function update() {
+      const seats = Number(seatsInput.value);
+      seatsOut.textContent = String(seats);
+      totalOut.textContent = '$' + (seats * 49).toLocaleString('en-US');
+      barFill.setAttribute('width', String(Math.max(12, (seats / 200) * 400)));
+    }
+    seatsInput.addEventListener('input', update);
+    update();
+  </script>
+</body>
+</html>

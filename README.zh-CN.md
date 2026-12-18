@@ -31,17 +31,27 @@
 
 ![Sentinel Trust Center Lite 企业级安全合规白皮书预览](./assets/sentinel-trust-center-preview.png)
 
+### 6. `ledger-pricing-studio-lite` — 象牙精算（互动式 SaaS 定价与 ROI 计算器微站）
+
+![Ledger Pricing Studio Lite 互动定价与 ROI 计算器预览](./assets/ledger-pricing-studio-preview.png)
+
+### 7. `codex-api-reference-lite` — 瑞士出版纸感（高定 API / SDK 开发者门户与文档站）
+
+![Codex API Reference Lite 高定 API/SDK 开发者门户预览](./assets/codex-api-reference-preview.png)
+
 ---
 
-## 仓库包含 5 套免费开源精简版（MIT 协议）
+## 仓库包含 7 套免费开源精简版（MIT 协议）
 
 | 技能目录 | 核心能力 | 包含主题 | 核心场景 | 自动化质检 |
 | :--- | :--- | :--- | :--- | :--- |
 | `folio-pitch-deck-lite/` | 16:9 瑞士排版融资 BP（键盘翻页 + 演讲备注 + 内联 SVG 图表 + PDF 导出） | `ivory-monograph`（象牙专刊浅色） | 种子/A 轮融资 BP | `verify-deck.mjs` |
 | `chronicle-release-hub-lite/` | 暗黑极客风交互式更新日志（标签筛选 + CLI 复制 + 内联 SVG 性能图） | `obsidian-telemetry`（黑曜遥测暗色） | 产品工程更新日志 | `verify-chronicle.mjs` |
+| `ledger-pricing-studio-lite/` | 互动式 SaaS 定价与 ROI 计算器微站（月/年付切换 + 实时滑块算账 + SVG 回本曲线） | `editorial-ivory`（象牙精算浅色） | SaaS 定价页 / ROI 计算器 | `verify-pricing.mjs` |
 | `briefing-audit-report-lite/` | 咨询机构级客户体检与季度复盘报告（内联 SVG 仪表盘/雷达图/趋势图/四象限 + PDF 打印） | `editorial-slate`（石板专刊浅色） | 客户体检 / QBR 复盘 | `validate_report.py` |
 | `atelier-drop-page-lite/` | 高转化新品首发与竞品对比微站（内联 SVG 性能基准图/TCO 对比曲线/交互式对比矩阵） | `gallery-ivory`（画廊象牙浅色） | 新品首发 / 竞品对比页 | `validate_drop.py` |
 | `sentinel-trust-center-lite/` | 企业级安全合规白皮书与 Trust Center 信任中心（SOC 2 / ISO 27001 / PCI-DSS 4.0 + 内联 SVG 加密架构 + 子处理器检索 + PDF 打印） | `swiss-ledger`（瑞士精算账本浅色） | 企业级安全合规 / Trust Center | `audit_trust_center.py` |
+| `codex-api-reference-lite/` | 高定 API/SDK 出版物文档与开发者门户（多语言代码切换 + 参数交互探索 + 内联 SVG 延迟遥测） | `editorial-paper`（出版纸感浅色） | API 文档 / 开发者门户 | `verify-docs.mjs` |
 
 ---
 
